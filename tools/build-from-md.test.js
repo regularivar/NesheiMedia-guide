@@ -62,3 +62,8 @@ test('notion og lenker, med tydelige feilmeldinger', () => {
   assert.throws(() => section('> [!farger]\n> - blå Blå'), /farge-linja/);
   assert.throws(() => section('> [!steg]\n> Uten tankestrek'), /Navn – tittel/);
 });
+
+test('feilmeldinger for bokser er på norsk og forklarer', () => {
+  assert.throws(() => section('> [!lydkort]\n> **A**\n> X :: 1\nløs linje\n> Y :: 2'), /står løsrevet fra boksen.*Mangler det «>»/);
+  assert.throws(() => section('> [!lydkrot]\n> x'), /ukjent boks «\[!lydkrot\]»/);
+});

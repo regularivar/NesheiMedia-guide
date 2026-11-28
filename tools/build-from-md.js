@@ -317,7 +317,7 @@ const FRIENDLY = {
 
 function callout(lines, ctx, md) {
   const head = /^\[!(\w+)\]\s*(.*)$/.exec(lines[0]);
-  if (!head) throw new Error(`${ctx}: bad callout ${lines[0]}`);
+  if (!head) throw new Error(`${ctx}: linja «> ${lines[0]}» står løsrevet fra boksen. En boks starter med «> [!type]». Mangler det «>» på linja over?`);
   const [, kind, rest] = head;
   const body = lines.slice(1);
   if (kind === 'vault') return '';   // vault-only notes and [[links]]: shown in Obsidian, not on the page
@@ -334,7 +334,7 @@ function callout(lines, ctx, md) {
     return `<div style="${style}">\n` +
       body.filter((l) => l.trim()).map((l) => '  ' + figure(l)).join('\n') + '\n</div>';
   }
-  if (!CALLOUT[kind]) throw new Error(`${ctx}: unknown callout type ${kind}`);
+  if (!CALLOUT[kind]) throw new Error(`${ctx}: ukjent boks «[!${kind}]». Gyldige: info, tip, warning, danger, note, cards, gallery, farger, steg, lydkort, kommer, notion, lenker, vault`);
   const parsed = parseBlocks(body, ctx, md);
   let text;
   if (parsed.every((b) => b.type === 'p')) {
