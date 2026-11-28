@@ -186,12 +186,142 @@ function cards(lines, ctx, md) {
   }).join('\n') + '\n</div>';
 }
 
+// ---------- friendly blocks ----------
+// Each friendly block expands to exactly the HTML lines that used to be written by hand in
+// the markdown, and those lines then take the normal raw-HTML path. The page stays
+// byte-identical; only the source gets easier to edit. Format: PLAN-md-til-nettside.md.
+
+const SUB = '<br><span style="color:var(--text3)">';
+const withSub = (first, rest) => (rest.length ? `${first}${SUB}${rest.join(' ')}</span>` : first);
+const RULE_TYPE = { ok: 'ok', info: 'info', advarsel: 'warn' };
+const RED_VAL = 'color:#f87171;border-color:rgba(248,113,113,0.3);background:rgba(248,113,113,0.08)';
+const NOTION = {
+  box: '<div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:40px 32px;text-align:center">',
+  icon: '<div style="font-size:36px;margin-bottom:10px">',
+  title: '<div style="font-family:var(--mono);font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">',
+  desc: '<div style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-bottom:24px">',
+  links: (pub, edit) => '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
+    `<a href="${pub}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--text2);background:rgba(255,255,255,0.05);border:1px solid var(--border);padding:10px 20px;border-radius:8px;text-decoration:none" onmouseover="this.style.borderColor=&#x27;var(--accent2)&#x27;" onmouseout="this.style.borderColor=&#x27;var(--border)&#x27;">👁 Åpne offentlig</a> ` +
+    `<a href="${edit}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;background:var(--accent2);padding:10px 20px;border-radius:8px;text-decoration:none" onmouseover="this.style.opacity=&#x27;0.85&#x27;" onmouseout="this.style.opacity=&#x27;1&#x27;">✏️ Rediger i Notion →</a></div>`,
+};
+const LINKS = {
+  grid: '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">',
+  a: (url) => `<a href="${url}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:flex-start;gap:12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:16px;text-decoration:none;transition:border-color 0.15s" onmouseover="this.style.borderColor=&#x27;var(--accent2)&#x27;" onmouseout="this.style.borderColor=&#x27;var(--border)&#x27;">`,
+  icon: '<div style="font-size:22px;flex-shrink:0">',
+  title: '<div style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px">',
+  desc: '<div style="font-family:var(--mono);font-size:10px;color:var(--text3);line-height:1.5">',
+};
+
+// Blank line between generated lines, as in the hand-written source (else lines join into one paragraph).
+const spaced = (lines) => lines.flatMap((l, k) => (k ? ['', l] : [l]));
+
+// Split lines into groups separated by blank lines.
+function paragraphs(lines) {
+  const out = [];
+  let cur = [];
+  for (const l of lines) {
+    if (l.trim()) cur.push(l.trim());
+    else if (cur.length) { out.push(cur); cur = []; }
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
+
+// - ok 📸 **Title**            (type word: ok / info / advarsel, then the icon)
+//   grey text on the next line(s), indented
+function ruleLines(items, ctx) {
+  const parsed = items.map((it) => {
+    const m = /^(ok|info|advarsel) (\S+)(?: (.*))?$/.exec(it.head);
+    if (!m) throw new Error(`${ctx}: regel-linja må starte med ok, info eller advarsel og et ikon: - ${it.head}`);
+    return { cls: RULE_TYPE[m[1]], icon: m[2], text: m[3] || '', cont: it.cont };
+  });
+  const abc = parsed.every((p) => /^[A-Z]\)$/.test(p.icon));
+  const out = [`<div class="rules${abc ? ' abc' : ''}">`];
+  for (const p of parsed) {
+    out.push(`<div class="rule ${p.cls}">`, `<div class="icon">${p.icon}</div>`, `<div>${withSub(p.text, p.cont)}</div>`, '</div>');
+  }
+  out.push('</div>');
+  return out;
+}
+
+const FRIENDLY = {
+  // > - #3b82f6 **Blå** – 25 fps
+  farger(rest, body, ctx) {
+    const out = ['<div class="color-grid">'];
+    for (const l of body.filter((x) => x.trim())) {
+      const m = /^- (#[0-9a-fA-F]{3,8}) (.*)$/.exec(l);
+      if (!m) throw new Error(`${ctx}: farge-linja må se slik ut: - #3b82f6 **Navn** – tekst (fikk: ${l})`);
+      out.push('<div class="color-item">', `<div class="color-swatch" style="background:${m[1]}"></div>`, `<div class="color-label">${m[2]}</div>`, '</div>');
+    }
+    out.push('</div>');
+    return out;
+  },
+  // > Node 1 – **Title**  /  > grey text  /  >  (blank line between steps)
+  steg(rest, body, ctx) {
+    const out = ['<div class="steps">'];
+    for (const g of paragraphs(body)) {
+      const m = /^(.+?) – (.*)$/.exec(g[0]);
+      if (!m) throw new Error(`${ctx}: steget må starte med «Navn – tittel» (fikk: ${g[0]})`);
+      out.push('<div class="step">', `<div class="step-num">${m[1]}</div>`, `<div class="step-content">${withSub(m[2], g.slice(1))}</div>`, '</div>');
+    }
+    out.push('</div>');
+    return out;
+  },
+  // > **🧹 Title**  /  > Name :: Value  /  > Name :: !Red value
+  lydkort(rest, body, ctx) {
+    const out = ['<div class="audio-grid">'];
+    let open = false;
+    for (const l of body.filter((x) => x.trim())) {
+      const t = /^\*\*(.+)\*\*$/.exec(l);
+      if (t) {
+        if (open) out.push('</div>');
+        out.push('<div class="audio-card">', `<h4>${t[1]}</h4>`);
+        open = true;
+        continue;
+      }
+      if (!open) throw new Error(`${ctx}: lydkortet må starte med en **tittel** (fikk: ${l})`);
+      const red = /^(.+?) :: !(.+)$/.exec(l);
+      out.push(red ? `<div class="param-row"><span class="param-name">${red[1]}</span><span class="param-val" style="${RED_VAL}">${red[2]}</span></div>` : l);
+    }
+    if (open) out.push('</div>');
+    out.push('</div>');
+    return out;
+  },
+  // > [!kommer] ⌨️ what is coming
+  kommer(rest) {
+    const [icon, ...text] = rest.split(' ');
+    const t = text.join(' ');
+    return ['<div class="placeholder">', `<div class="placeholder-icon">${icon}</div>`,
+      `<div class="placeholder-text">// INNHOLD KOMMER${t ? ' – ' + t : ''}</div>`, '</div>'];
+  },
+  // > [!notion] 💡 TITLE  /  > description  /  > public link  /  > edit link
+  notion(rest, body, ctx) {
+    const [icon, ...title] = rest.split(' ');
+    const b = body.filter((x) => x.trim());
+    if (b.length !== 3) throw new Error(`${ctx}: notion-kortet trenger tre linjer: beskrivelse, offentlig lenke, redigeringslenke`);
+    return [NOTION.box, `${NOTION.icon}${icon}</div>`, `${NOTION.title}${title.join(' ')}</div>`, `${NOTION.desc}${b[0]}</div>`,
+      NOTION.links(b[1], b[2]), '</div>'];
+  },
+  // > 🎞️ [Title](https://…) – description
+  lenker(rest, body, ctx) {
+    const out = [LINKS.grid];
+    for (const l of body.filter((x) => x.trim())) {
+      const m = /^(\S+) \[(.+?)\]\((\S+)\) – (.*)$/.exec(l);
+      if (!m) throw new Error(`${ctx}: lenke-linja må se slik ut: 🎞️ [Navn](https://…) – beskrivelse (fikk: ${l})`);
+      out.push(LINKS.a(m[3]), `${LINKS.icon}${m[1]}</div>`, '<div>', `${LINKS.title}${m[2]}</div>`, `${LINKS.desc}${m[4]}</div>`, '</div>', '</a>');
+    }
+    out.push('</div>');
+    return out;
+  },
+};
+
 function callout(lines, ctx, md) {
   const head = /^\[!(\w+)\]\s*(.*)$/.exec(lines[0]);
   if (!head) throw new Error(`${ctx}: bad callout ${lines[0]}`);
   const [, kind, rest] = head;
   const body = lines.slice(1);
   if (kind === 'vault') return '';   // vault-only notes and [[links]]: shown in Obsidian, not on the page
+  if (FRIENDLY[kind]) return blocks(spaced(FRIENDLY[kind](rest, body, ctx)), ctx, md);
   if (kind === 'cards') return cards(body, ctx, md);
   if (kind === 'note') {
     return `<div class="nb-card">\n  <div class="nb-header">${inline(rest)}</div>\n  <div class="nb-body">\n${blocks(body, ctx, md)}\n  </div>\n</div>`;
@@ -274,6 +404,17 @@ function parseBlocks(lines, ctx, md) {
       const q = [];
       while (i < lines.length && lines[i].startsWith('>')) { q.push(lines[i].replace(/^> ?/, '')); i++; }
       out.push({ type: 'callout', html: callout(q, ctx, md) });
+      continue;
+    }
+    if (/^- (ok|info|advarsel) \S/.test(l)) {
+      // rule boxes; indented lines below an item are its grey text
+      const items = [];
+      while (i < lines.length && (/^- /.test(lines[i]) || (items.length && /^ {2,}\S/.test(lines[i])))) {
+        if (/^- /.test(lines[i])) items.push({ head: lines[i].slice(2), cont: [] });
+        else items[items.length - 1].cont.push(lines[i].trim());
+        i++;
+      }
+      out.push({ type: 'raw', html: blocks(spaced(ruleLines(items, ctx)), ctx, md) });
       continue;
     }
     if (/^- /.test(l)) {
