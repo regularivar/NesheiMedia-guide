@@ -1020,6 +1020,7 @@
 </table></div>
 <div class="callout blue"><span class="callout-icon">💾</span><div class="callout-text"><strong>SD-kort etter filming:</strong> last inn via Råmateriale samme dag eller dagen etter (se 2.6b), og <strong>tøm kortet i kameraet</strong> så snart raden viser ✓ RAW og ✓ Backup. Ikke samle opp flere perioder på ett kort. Usikker på om et kort er lastet inn? Sett det i NAS-en og trykk Forhåndsvis.</div></div>
 <div class="callout orange"><span class="callout-icon">⚠️</span><div class="callout-text"><strong>W:\40_ARKIV_RAW</strong> er allerede backet opp på 12 TB USB HDD. Ingen ny backup-jobb nødvendig – disken vokser ikke.</div></div>
+📄 <a href="https://regularivar.github.io/NesheiMedia-guide/images/pdf/backup-systemet.pdf" target="_blank" rel="noopener noreferrer">Backup-systemet – hele oversikten (PDF)</a> – hva som er lagret hvor, hvilke kopier som finnes, hvor ofte de oppdateres og hvorfor systemet er bygd slik (status 24.11.2026).
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">1.3</span><span>✅ Månedlig sjekkliste</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 <div class="rules">
@@ -1216,15 +1217,15 @@
 <div class="callout blue"><span class="callout-icon">🌐</span><div class="callout-text"><strong>Tailscale</strong> lager et privat nettverk (VPN) mellom maskinene dine. Hver maskin får en fast adresse (100.x.x.x) som alltid fungerer — uansett om du er hjemme eller på reise.<br><br><strong>Hjemme:</strong> Tailscale sender trafikken direkte over lokalnettverket. Full hastighet, ingen omvei.<br><strong>Borte:</strong> Tailscale lager en kryptert tunnel over internett. Du trenger aldri å skru av Tailscale. Den velger alltid den raskeste ruten automatisk.</div></div>
 <div class="section-sub-header">Maskiner i nettverket</div>
 <div class="table-wrap"><table>
-<thead><tr><th>Maskin</th><th>Tailscale-IP</th><th>Type</th><th>Rolle</th></tr></thead>
+<thead><tr><th>Maskin</th><th>Type</th><th>Rolle</th></tr></thead>
 <tbody>
-<tr><td>🖥️ <strong>ivar-desktop-ko</strong></td><td><span class="path">100.113.62.95</span></td><td><span class="role-badge role-cache">Windows 11</span></td><td>Kontor-PC (redigering)</td></tr>
-<tr><td>🗄️ <strong>ivar-nas</strong></td><td><span class="path">100.96.227.6</span></td><td><span class="role-badge role-active">Linux (Docker)</span></td><td>Ugreen NASync (lagring)</td></tr>
-<tr><td>💻 <strong>ivar-laptop</strong></td><td><span class="path">100.100.145.64</span></td><td><span class="role-badge role-archive">Windows 11</span></td><td>Laptop (mobil)</td></tr>
-<tr><td>📱 <strong>ipad148</strong></td><td><span class="path">100.106.117.35</span></td><td><span class="role-badge role-media">iOS</span></td><td>iPad</td></tr>
+<tr><td>🖥️ <strong>ivar-desktop-ko</strong></td><td><span class="role-badge role-cache">Windows 11</span></td><td>Kontor-PC (redigering)</td></tr>
+<tr><td>🗄️ <strong>ivar-nas</strong></td><td><span class="role-badge role-active">Linux (Docker)</span></td><td>Ugreen NASync (lagring)</td></tr>
+<tr><td>💻 <strong>ivar-laptop</strong></td><td><span class="role-badge role-archive">Windows 11</span></td><td>Laptop (mobil)</td></tr>
+<tr><td>📱 <strong>ipad148</strong></td><td><span class="role-badge role-media">iOS</span></td><td>iPad</td></tr>
 </tbody>
 </table></div>
-<div class="callout orange"><span class="callout-icon">💡</span><div class="callout-text">Tailscale-IP er fast per maskin og endrer seg aldri. Maskinnavnet (f.eks. <code>ivar-nas</code>) fungerer som snarvei via MagicDNS. Expire dates er skrudd av — ingen manuell re-autentisering.</div></div>
+<div class="callout orange"><span class="callout-icon">💡</span><div class="callout-text">Bruk maskinnavnet (f.eks. <code>ivar-nas</code>) – MagicDNS finner riktig maskin. IP-adressene står i systemkartet i vaulten. Expire dates er skrudd av — ingen manuell re-autentisering.</div></div>
 <div class="section-sub-header">NAS — Automatisk tilgang via nettverksstasjoner</div>
 <div class="callout blue"><span class="callout-icon">📡</span><div class="callout-text">Alle nettverksstasjoner på laptopen peker på maskinnavnet <code>\\Ivar-nas\</code>. Tailscale MagicDNS sørger for at dette fungerer overalt — hjemme og borte. Stasjonene kobler seg opp automatisk.</div></div>
 <div class="table-wrap"><table>
@@ -1245,7 +1246,7 @@
 </tbody>
 </table></div>
 <div class="rules">
-  <div class="rule warn"><div class="icon">⚠</div><div><strong>Stasjoner som KUN fungerer hjemme:</strong> <code>I: \\192.168.50.84\e</code> og <code>N: \\192.168.50.137\h</code> — disse bruker lokal IP og fungerer ikke over Tailscale.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div><strong>Stasjoner som KUN fungerer hjemme:</strong> <code>I:</code> og <code>N:</code> — disse bruker lokal IP og fungerer ikke over Tailscale.</div></div>
 </div>
 <div class="section-sub-header">Kontor-PC — Snarvei via Utforsker</div>
 <div class="callout blue"><span class="callout-icon">🖥️</span><div class="callout-text">Kontor-PC er tilgjengelig via <code>\\ivar-desktop-ko</code> i Utforsker. Ingen faste stasjonsbokstaver — naviger manuelt når du trenger filer.<br><br><strong>Bruksområde:</strong> Hente prosjektfiler, plugins eller annet fra kontor-PC når du er borte. Ikke ment for tung redigering over nett.</div></div>
@@ -1320,6 +1321,86 @@
 </table></div>
 
 </div></div>
+      <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">1.6</span><span>🏠 Smarthus – Homey Pro</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
+<div class="callout blue"><span class="callout-icon">🏠</span><div class="callout-text"><strong>Homey Pro er kontrollsenteret</strong> i Fasanfaret 18. Zigbee-enheter og alle Matter-enheter ligger direkte i Homey. IKEA-huben DIRIGERA har bare IKEA-lyspærene og noen få IKEA-fjernkontroller. Agentene (Dave og Klaus) jobber mot Homey via Homey CLI.</div></div>
+<div class="cards">
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#3b82f6"></span>🧠 Homey Pro</div><ul><li>Soner, flows og Homey Energy</li><li>Zigbee-koordinator og Thread border router</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#f59e0b"></span>💡 IKEA DIRIGERA</div><ul><li>Eget Zigbee-nett for IKEA-pærene</li><li>Gir jevn hold-for-dimming med IKEA-fjernkontrollene</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#10b981"></span>⚡ Tibber</div><ul><li>Pulse måler hele huset i Homey Energy</li><li>Tibber MCP i Hermes for lesende analyse</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#8b5cf6"></span>🌡️ Daikin og Verisure</div><ul><li>Varmepumpe med kWh</li><li>Alarmstatus, temperatur og vindussensorer</li></ul></div>
+</div>
+<div class="section-sub-header">🧭 Soner, enheter og flows</div>
+Sonen sier <strong>hvor</strong>. Enhetsnavnet sier <strong>hva</strong>. Flow-mappene følger <strong>etasje og rom</strong>.
+<div class="table-wrap"><table>
+<thead><tr><th>Prefiks</th><th>Enhet</th><th>Flow (hva starter den)</th></tr></thead>
+<tbody>
+<tr><td><code>SENSOR</code></td><td>Måler bevegelse, temperatur, lys, vindu</td><td>Bevegelse eller soneaktivitet</td></tr>
+<tr><td><code>REMOTE</code></td><td>Fjernkontroll</td><td>Fjernkontroll eller musikkube</td></tr>
+<tr><td><code>BUTTON</code></td><td>Snarveiknapp</td><td>Snarveiknapp</td></tr>
+<tr><td><code>PLUG</code></td><td>Smartkontakt, navngitt etter det den styrer</td><td>–</td></tr>
+<tr><td><code>ROUTER</code></td><td>Kontakt som bare forsterker Zigbee</td><td>–</td></tr>
+<tr><td><code>LYS</code></td><td>Lampe eller lysgruppe</td><td>– (ikke flow-prefiks)</td></tr>
+<tr><td><code>PUSH</code> / <code>VARSEL</code></td><td>–</td><td>Pushmelding / kunngjøring på Sonos</td></tr>
+<tr><td><code>SYSTEM</code></td><td>–</td><td>Tid, strøm, lux eller systemhendelse</td></tr>
+<tr><td><code>FLOW</code></td><td>–</td><td>Startes manuelt, fra Stream Deck eller en annen flow</td></tr>
+</tbody>
+</table></div>
+Format: <code>TYPE – funksjon</code>, f.eks. <code>REMOTE – Hovedkontroll</code> eller <code>SYSTEM – Nattsjekk kl. 04</code>.
+Flow-mapper: <code>HJEM</code> (hele huset) · <code>KJELLER</code> · <code>1. ETASJE</code> · <code>2. ETASJE</code> med rommapper under · <code>SYSTEM OG ENERGI</code> · <code>_ARKIV</code>.
+<div class="rules">
+  <div class="rule ok"><div class="icon">✓</div><div>Kjellerstue og Stue er to forskjellige rom</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>Entré er uteområdet rett utenfor ytterdøren, ikke gangen innenfor</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div>Ikke gi eldre enheter nye navn uten en gjennomgang – flows kan peke på dem</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div>Ikke slå på en gammel flow uten å lese den først</div></div>
+</div>
+<div class="section-sub-header">📡 Nettverket</div>
+<div class="rules">
+<div class="rule ok">
+<div class="icon">🕸️</div>
+<div><strong>Matter går rett i Homey</strong><br><span style="color:var(--text3)">Besluttet 29.10.2026 etter at DIRIGERA avviste Thread-enheter. Ingen nye Thread-enheter på DIRIGERA.</span></div>
+</div>
+<div class="rule info">
+<div class="icon">💡</div>
+<div><strong>IKEA-pærer blir på DIRIGERA</strong><br><span style="color:var(--text3)">Hold-for-dimming virker best når pære og IKEA-fjernkontroll ligger på samme hub. En fjernkontroll på DIRIGERA styrer Homey-lamper bare via en flow.</span></div>
+</div>
+<div class="rule info">
+<div class="icon">🔌</div>
+<div><strong>Sju Zigbee-routere i Homey</strong><br><span style="color:var(--text3)">Plasseringen er endelig. Routere må ha fast strøm. Nye routere kjøpes bare ved målt dekningsproblem.</span></div>
+</div>
+<div class="rule warn">
+<div class="icon">🔀</div>
+<div><strong>To Zigbee-nett som ikke hjelper hverandre</strong><br><span style="color:var(--text3)">En IKEA-pære på DIRIGERA forsterker ikke Homeys nett.</span></div>
+</div>
+</div>
+<div class="section-sub-header">🪟 Gardin i kjellerstuen</div>
+Gardinen styres av lux fra en utendørs sensor i kjellervinduet.
+<div class="table-wrap"><table>
+<thead><tr><th>Når</th><th>Skjer</th></tr></thead>
+<tbody>
+<tr><td>Lux krysser 10 000 oppover og gardinen er OPPE</td><td>Gardin NED</td></tr>
+<tr><td>Kl. 13:00, hvis lux &lt; 1000</td><td>Gardin OPP</td></tr>
+<tr><td>Kl. 13–17, lux under 1000 i 5 min, gardinen NEDE</td><td>Gardin OPP</td></tr>
+<tr><td>Knappen i vinduskarmen</td><td>Gardin OPP og solbeskyttelsen pauset til 00:01</td></tr>
+</tbody>
+</table></div>
+<div class="rules">
+  <div class="rule ok"><div class="icon">✓</div><div>Ett push hver gang gardinen faktisk flytter seg: «OPPE» eller «NEDE»</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>Grå dager når ikke 10 000 lux – da skjer ingenting</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div>Viser Homey feil posisjon, hopper lukkingen over. Kjør gardinen opp/ned med fjernkontrollen så Homey følger med</div></div>
+</div>
+<div class="section-sub-header">🌙 Nattsjekk kl. 04</div>
+Et HomeyScript sjekker hver natt utilgjengelige enheter, batteri under 20 %, flows som peker på døde enheter, og apper som har krasjet. Push bare ved avvik, «alt OK» på søndager. Det endrer ingenting.
+<div class="section-sub-header">🛠️ Før du endrer noe</div>
+<div class="steps">
+  <div class="step"><div class="step-num">01</div><div class="step-content">Les hele flowen: utløser, betingelser, hva den styrer, og alle grener</div></div>
+  <div class="step"><div class="step-num">02</div><div class="step-content">Ta backup og les flowen tilbake etterpå</div></div>
+  <div class="step"><div class="step-num">03</div><div class="step-content">Én agent om gangen mot Homey, i rolig tempo (rategrense)</div></div>
+  <div class="step"><div class="step-num">04</div><div class="step-content">Test fysisk – «aktiv» betyr ikke at den virker</div></div>
+</div>
+<div class="callout orange"><span class="callout-icon">⚠️</span><div class="callout-text"><strong>Ny paring = ny enhets-ID.</strong> Flows som pekte på den gamle står fortsatt som «ikke ødelagt», men gjør ingenting. Sjekk alle flows etter at en enhet er paret på nytt.</div></div>
+<div class="callout red"><span class="callout-icon">🚨</span><div class="callout-text"><strong>Varme, vann, alarm og lås</strong> automatiseres ikke uten sikker reserve og fysisk test.</div></div>
+
+</div></div>
     </div>
   </div>
 </div>
@@ -1344,11 +1425,17 @@
     </div>
     <div class="accordion">
       <div class="acc-item" id="acc-2-1"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">2.1</span><span>🚀 Prosjektoppstart (MagicScript)</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
-<div class="callout blue"><span class="callout-icon">🧭</span><div class="callout-text">Start fra <strong>MagicScript → Project setup</strong> i DaVinci. Systemet ble innført 24.11.2026 og erstatter Post Haste. Hele systemet er beskrevet i vault-guiden <em>«Guide: prosjektsystemet på P:»</em>.</div></div>
+<div class="callout blue"><span class="callout-icon">🧭</span><div class="callout-text">Start fra <strong>MagicScript → Project setup</strong> i DaVinci (<em>Workspace → Workflow Integrations → MagicScript</em>). Systemet ble innført 24.11.2026 og erstatter Post Haste. Kalle kan kjøre og forklare alle skriptene.</div></div>
 <div class="section-sub-header">To valg i MagicScript</div>
 <div class="rules">
-  <div class="rule ok"><div class="icon">✓</div><div><strong>Nytt småklipp:</strong> for små ting som skogstur, bursdag og dyreparken. Klippet havner i T-prosjektet <code>ÅÅÅÅ-Tn_KLIPP</code> for <strong>måneden det ble filmet</strong> (T1 = jan–apr, T2 = mai–aug, T3 = sep–des). Det får egen tidslinje og egen bin.</div></div>
-  <div class="rule ok"><div class="icon">✓</div><div><strong>Nytt prosjekt (P:):</strong> for store ting. Prosjektet heter <code>ÅÅÅÅ-MM_Navn</code> og får egen mappe og eget prosjekt i <code>00_AKTIV</code>.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Nytt småklipp:</strong> for små ting som skogstur, bursdag og dyreparken. Klippet havner i T-prosjektet <code>ÅÅÅÅ-Tn_KLIPP</code> for <strong>måneden det ble filmet</strong> (T1 = jan–apr, T2 = mai–aug, T3 = sep–des). Det får egen bin med kamera-bins og fire egne tidslinjer. Småklipp er alltid privat.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Nytt prosjekt (P:):</strong> for store ting og all jobb. Prosjektet heter <code>ÅÅÅÅ-MM_Navn</code> og får egen mappe og eget prosjekt i <code>00_AKTIV</code>, med presetet <code>_SETTINGS1_USE THIS</code> (1080p25), render til <code>04_EXPORT</code> og Media Location <code>00_PROJECT</code>.</div></div>
+</div>
+<div class="section-sub-header">Småklipp – tre felt</div>
+<div class="steps">
+  <div class="step"><div class="step-num">01</div><div class="step-content"><strong>Hva er klippet?</strong> For eksempel <code>Dyreparken</code>.</div></div>
+  <div class="step"><div class="step-num">02</div><div class="step-content"><strong>Når ble det filmet?</strong> Skriv <code>2026-07</code>. Blankt betyr denne måneden. Filmet i desember og klippet i januar: skriv <code>2026-12</code>.</div></div>
+  <div class="step"><div class="step-num">03</div><div class="step-content"><strong>Legg klippet i:</strong> <em>T-prosjektet</em> (vanligst) eller <em>Prosjektet som er åpent nå</em>.</div></div>
 </div>
 <div class="section-sub-header">To hovedmapper i <code>P:\80.1_DR_PROSJEKTER\</code></div>
 <div class="cards">
@@ -1358,10 +1445,41 @@
 <div class="rules">
   <div class="rule info"><div class="icon">🧪</div><div>Maler og tester ligger i <code>89_SYSTEM</code>.</div></div>
 </div>
+<div class="section-sub-header">Fire tidslinjer fra mal</div>
+Hvert nytt prosjekt og småklipp får fire tidslinjer fra malene i <code>89_SYSTEM\MAL_PROSJEKT\</code>. Ingen dato i navnet – datoen står i binnavnet.
+<div class="table-wrap"><table>
+<thead><tr><th>Tidslinje</th><th>Mal</th><th>Lydspor</th></tr></thead>
+<tbody>
+<tr><td><code>Navn</code> (hoved)</td><td><code>MAL_LYDSPOR.drt</code></td><td>14: DIALOG 1–4 (mono) · MUSIKK 1–3 · SFX 1–3 · REVERB · VOICEOVER (mono) · ROMLYD 1–2</td></tr>
+<tr><td><code>Navn_LETT</code></td><td><code>MAL_LYDSPOR_LETT.drt</code></td><td>9: DIALOG 1–2 · MUSIKK 1–2 · SFX 1–2 · REVERB · VOICEOVER · ROMLYD 1</td></tr>
+<tr><td><code>Navn_ROUGH CUT_v1</code></td><td><code>MAL_ROUGHCUT.drt</code></td><td>3: DIALOG 1–2 · VOICEOVER</td></tr>
+<tr><td><code>Navn_SELECTS</code></td><td><code>MAL_ROUGHCUT.drt</code></td><td>3: som rough cut</td></tr>
+</tbody>
+</table></div>
+<div class="rules">
+  <div class="rule info"><div class="icon">🎙️</div><div><code>VOICEOVER</code> har track-preset <code>VO_Ivar-narrator</code>. <code>REVERB</code> gir ekkohale: legg siste taktslag av en sang der.</div></div>
+  <div class="rule info"><div class="icon">➕</div><div><strong>Flere tidslinjer:</strong> MagicScript → <em>Timeline</em> → <strong>Ny tidslinje fra mal</strong> (Hoved, Lett, Rough cut eller Selects). Neste versjon får <code>_v2</code>.</div></div>
+  <div class="rule info"><div class="icon">✏️</div><div><strong>Endre en mal:</strong> rediger tidslinjen <code>MAL_LYDSPOR</code>, <code>MAL_LYDSPOR_LETT</code> eller <code>MAL_ROUGHCUT</code> i DaVinci-prosjektet <code>VO_presets</code>, og eksporter den på nytt som <code>.drt</code>.</div></div>
+</div>
+<div class="section-sub-header">Moderniser et gammelt prosjekt</div>
+MagicScript → <em>Project setup</em> → <strong>Moderniser prosjekt</strong> gir et eldre prosjekt samme struktur som nye. Ingenting slettes, og disken røres ikke.
+<div class="rules">
+  <div class="rule ok"><div class="icon">✓</div><div>Bins som ikke hører til standarden, og løse klipp flyttes inn i <code>_GAMMELT</code>. Det du vil ha med, drar du selv til <code>01_MEDIA/FX30</code> osv.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>Standard-bins som mangler, lages. De fire tidslinjene lages med prosjektnavnet uten dato.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Gamle tidslinjer blir oransje, nye blir grønne.</strong> Innholdet kopierer du selv (Ctrl+A → kopier → lim inn).</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>Format: standard er «Som de gamle tidslinjene». Du kan også velge 4:5, 9:16 eller 16:9.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div>Kjør først med haken <strong>«Bare vis hva som ville skjedd»</strong> – den skriver bare i loggen.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div>Ikke flytt mapper med media på P: – da må alt relinkes. Ordenen skal være i bins.</div></div>
+</div>
+<div class="section-sub-header">Kolonner i media pool</div>
+<div class="rules">
+  <div class="rule info"><div class="icon">📋</div><div>Kolonne-layouten heter <strong><code>IVAR</code></strong> (Edit- og Media-siden). Hvert skjermoppsett (2-skjerm og 4-skjerm) husker sin egen kolonne-layout, så ny layout må lagres over <strong>begge</strong> layout-presetene.</div></div>
+  <div class="rule info"><div class="icon">💾</div><div>Backup ligger i <code>89_SYSTEM\DAVINCI_UI_BACKUP\</code>. Lukk alltid DaVinci med <em>File → Quit</em>.</div></div>
+</div>
 <div class="nb-card">
   <div class="nb-header">📌 NB! Greit å vite</div>
   <div class="nb-body">
-<div class="callout blue"><span class="callout-icon">🗂️</span><div class="callout-text"><strong>Post Haste brukes ikke lenger.</strong> Navn som skriptet lager, får ikke æ, ø eller å, fordi DaVincis API ødelegger dem.</div></div>
+<div class="callout blue"><span class="callout-icon">🗂️</span><div class="callout-text"><strong>Post Haste brukes ikke lenger.</strong> Navn som skriptet lager, får ikke æ, ø eller å, fordi DaVincis API ødelegger dem. Nye skript vises først etter <strong>Reload</strong> i MagicScript. Får en tidslinje bare 1 video- og 1 lydspor, ble malen ikke importert: slett den og kjør skriptet på nytt.</div></div>
   </div>
 </div>
 
@@ -1885,6 +2003,120 @@ pause</div>
 <div class="callout orange"><span class="callout-icon">⚠️</span><div class="callout-text"><strong>BETA-status:</strong> Tips og triks legges inn etter hvert som du bruker verktøyet mer. Oppdater denne seksjonen jevnlig.</div></div>
 
 </div></div>
+      <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">2.8</span><span>🧭 Assist-appen</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
+<p><strong>Assist</strong> (https://assistapp.no) er arbeidsappen som binder hverdagen sammen: dagsplan, notater, Bibelen, råmaterialet og filmprosjektene. Den virker på PC, iPad og iPhone (lagt til på hjemskjermen) og synker mellom maskinene.</p>
+<div class="cards">
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#4f8ef7"></span>🎬 JOBB</div><ul><li>Skriv dagen fritt → «Analyser dagen» bryter den ned i steg</li><li>Kryss av, «Avslutt dagen» gir oppsummering</li><li>Notatbøker (Notice), innboks (Brain Dump fra iPhone), klippeøkt med timer</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#34d399"></span>🏠 PRIVAT</div><ul><li>Samme oppbygning som JOBB</li><li>Ideer, hobbyprosjekter og notater holdes adskilt fra jobb</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#fb923c"></span>📖 BIBEL</div><ul><li>Denne guiden, med Bob som svarer på spørsmål</li><li>Rediger seksjoner direkte (markdown i vaulten er kilden)</li><li>RÅMATERIALE og HVOR ER</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#c084fc"></span>🎞️ CREATE</div><ul><li>Idébank → KLIPP (videoer) → TRAIN (øvelser) → FERDIGE</li><li>Kalle, Spark, Bob og Scout jobber på samme video</li></ul></div>
+</div>
+<div class="section-sub-header">📖 Bibelen i Assist</div>
+<div class="rules">
+<div class="rule ok">
+<div class="icon">💬</div>
+<div><strong>Spør Bob</strong><br><span style="color:var(--text3)">Chat-panelet i BIBEL. Bob leser kapitlene, søker på nett ved behov og svarer. Historikk og handoff til neste økt ligger i panelet.</span></div>
+</div>
+<div class="rule ok">
+<div class="icon">✏️</div>
+<div><strong>Rediger en seksjon</strong><br><span style="color:var(--text3)">✏️ Rediger → skriv (forhåndsvisning ved siden av) → Se endringer → Publiser. Vaulten, nettsiden og Assist oppdateres i samme jafs, på omtrent et halvt minutt.</span></div>
+</div>
+<div class="rule info">
+<div class="icon">🖼️</div>
+<div><strong>Bilder</strong><br><span style="color:var(--text3)">🖼️ Bilde, Ctrl+V eller dra og slipp. Bildet forminskes før det sendes, og lastes først opp når du publiserer.</span></div>
+</div>
+<div class="rule warn">
+<div class="icon">⚠</div>
+<div><strong>Endre aldri nettsiden direkte</strong><br><span style="color:var(--text3)">Rett markdown-teksten. Nettsiden og Assist bygges fra den.</span></div>
+</div>
+</div>
+<div class="section-sub-header">🎞 Råmateriale</div>
+<p>Alle SD-kort som er lastet inn, med tagger, fps, proxy og backup. Slik lastes et kort inn: se <strong>2.6b</strong>.</p>
+<div class="section-sub-header">🔎 HVOR ER</div>
+<p>Et register som bare sier <strong>hvor fysiske ting ligger</strong> – utstyr, bokser og løse ting. Åpnes med 🔎 HVOR ER i BIBEL.</p>
+<div class="steps">
+  <div class="step"><div class="step-num">01</div><div class="step-content"><strong>Søk</strong> på navn, boks eller sted – eller spør Bob «hvor er …».</div></div>
+  <div class="step"><div class="step-num">02</div><div class="step-content"><strong>Bla</strong> i rombildet: hold over (mobil: trykk) en sone for å se hva som ligger der, klikk for å åpne.</div></div>
+  <div class="step"><div class="step-num">03</div><div class="step-content"><strong>Flytt</strong> i appen med en gang du flytter noe fysisk.</div></div>
+  <div class="step"><div class="step-num">04</div><div class="step-content"><strong>Ta bilde</strong> av boksen fra mobilen – det lastes opp av seg selv.</div></div>
+</div>
+<div class="callout green"><span class="callout-icon">💡</span><div class="callout-text">HVOR ER virker bare hvis den holdes oppdatert. Flytt i appen samtidig som du flytter tingen.</div></div>
+<div class="section-sub-header">🎞️ CREATE – fra idé til video</div>
+<div class="steps">
+  <div class="step"><div class="step-num">01</div><div class="step-content"><strong>Idébanken:</strong> TikTok-køene leses hver natt. Velg <em>Planlegg med Kalle</em>, <em>Lag TRAIN-økt</em> eller <em>Forkast</em>. Egne ideer: <strong>+ Ny idé</strong>.</div></div>
+  <div class="step"><div class="step-num">02</div><div class="step-content"><strong>Planlegg med Kalle:</strong> arbeidstittel, hva den handler om, plattform og lengde, og DaVinci-prosjekt – før noe fylles inn.</div></div>
+  <div class="step"><div class="step-num">03</div><div class="step-content"><strong>Videosiden:</strong> Nå · Neste · Stuck, sjekklisten IDÉ · STORY · COLLECT · OFFLINE · ONLINE · PUBLISH og tavla (story, referanser, style, skuddliste, lapper, B-roll).</div></div>
+  <div class="step"><div class="step-num">04</div><div class="step-content"><strong>Åpne i DaVinci</strong> åpner prosjektet og tidslinjen med videoens navn (kontor-PC).</div></div>
+</div>
+<div class="nb-card">
+  <div class="nb-header">📌 NB! Greit å vite</div>
+  <div class="nb-body">
+<div class="callout blue"><span class="callout-icon">🧭</span><div class="callout-text"><strong>Navnestil Tema_Vri:</strong> to korte ord med understrek, uten æøå (<code>Morketid_Fengsel</code>). Navnet er det samme i Assist, i DaVinci og på P:.<br><br><strong>Opus eller Sonnet:</strong> Opus for planlegging, manus og rough cut. Sonnet for korte spørsmål og utfylling.</div></div>
+  </div>
+</div>
+
+</div></div>
+      <div class="acc-item" id="acc-2-9"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">2.9</span><span>🎯 AI Director's Viewfinder</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
+<div class="callout blue"><span class="callout-icon">🧭</span><div class="callout-text"><strong>AI Director's Viewfinder</strong> er en nettapp på iPhone som hjelper deg å finne utsnittet <em>før</em> du rigger FX30. Den har to deler: <strong>VIEWFINDER</strong> viser hva hver av linsene dine ser på FX30, og <strong>KOMPOSISJON</strong> tar ett bilde og gir en fotografs gjennomgang med ett konkret grep. Appen er egen i dag, ikke en del av Assist. Planen er at den blir det på sikt.</div></div>
+<div class="cards">
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#4f8ef7"></span>🎯 VIEWFINDER</div><ul><li>Velg linse og brennvidde – bildet viser FX30-utsnittet (S35, 16:9)</li><li>Bytter selv mellom ultravidvinkel, hovedkamera og tele på iPhone</li><li>Svarer på: <em>hvilken linse, og hvor skal kameraet stå?</em></li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#34d399"></span>🧠 KOMPOSISJON</div><ul><li>Trykk på bildet – rådet kommer etter 10–20 sekunder</li><li>Ett hovedgrep først, så linjer, luft og plassering</li><li>Svarer på: <em>hva gjør bildet bedre akkurat her?</em></li></ul></div>
+</div>
+<div class="section-sub-header">✅ En vanlig runde på opptak</div>
+<div class="steps">
+  <div class="step"><div class="step-num">01</div><div class="step-content"><strong>Viewfinder:</strong> gå rundt med telefonen og finn utsnitt og brennvidde.</div></div>
+  <div class="step"><div class="step-num">02</div><div class="step-content">Rigg FX30 med den linsen, på det stedet.</div></div>
+  <div class="step"><div class="step-num">03</div><div class="step-content"><strong>Komposisjon:</strong> hold telefonen ved kameraet og trykk på bildet.</div></div>
+  <div class="step"><div class="step-num">04</div><div class="step-content">Gjør det rådet sier – flytt deg, senk kameraet eller rydd bort noe – og ta opp.</div></div>
+</div>
+<div class="section-sub-header">🎯 Viewfinder – slik leser du den</div>
+<div class="rules">
+  <div class="rule ok"><div class="icon">✓</div><div>Hold telefonen <strong>liggende</strong>. Alt er 16:9.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>Grønne hjørnevinkler = kanten på utsnittet. Korset = midten.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>Avlesningen nede til venstre: brennvidde, blender, grader bredt og fullformat-ekvivalent.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>Knappen <strong>4K 24/30p</strong> ↔ <strong>4K 60p</strong>: 60p beskjærer 1,04×. Still den likt som kameraet.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div><strong>Rød tekst «Videre enn telefonens …»</strong> = telefonen kan ikke vise hele utsnittet; du ser bare midten.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div>Kornete bilde på lange brennvidder er normalt – utsnittet stemmer likevel.</div></div>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Brennvidde på FX30</th><th>Telefonkamera (iPhone 14 Pro)</th></tr></thead>
+<tbody>
+<tr><td>11–16 mm</td><td>Ultravidvinkel (0,5×)</td></tr>
+<tr><td>17–51 mm</td><td>Hovedkamera (1×)</td></tr>
+<tr><td>52 mm og oppover</td><td>Tele (3×)</td></tr>
+</tbody>
+</table></div>
+Linser som ligger inne: Tokina 11–16, Viltrox 13, Tamron 17–70, Sigma 18–35, Canon 24–105, Viltrox 27, Viltrox 35, Canon 50, Sigma 50–100, Viltrox 56 og Viltrox 85.
+<div class="section-sub-header">📐 Kalibrer én gang per telefonkamera</div>
+<div class="steps">
+  <div class="step"><div class="step-num">01</div><div class="step-content">Sett en fast linse på FX30 (f.eks. Viltrox 27), 4K 24/30p.</div></div>
+  <div class="step"><div class="step-num">02</div><div class="step-content">Velg samme linse i appen og hold telefonen rett ved objektivet.</div></div>
+  <div class="step"><div class="step-num">03</div><div class="step-content">Pek begge mot noe med tydelige kanter i hver side.</div></div>
+  <div class="step"><div class="step-num">04</div><div class="step-content"><strong>Kalibrer</strong> → dra glidebryteren til kantene er like → <strong>Ferdig</strong>. Verdien lagres på telefonen.</div></div>
+  <div class="step"><div class="step-num">05</div><div class="step-content">Gjenta med Viltrox 13 (ultravidvinkel) og Viltrox 85 (tele).</div></div>
+</div>
+<div class="section-sub-header">🧠 Komposisjon – hva gjennomgangen sier</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Del</th><th>Hva den sier</th></tr></thead>
+<tbody>
+<tr><td>Prøv dette først + Derfor</td><td>Hovedgrepet og hva det gir</td></tr>
+<tr><td>Deretter 1–3</td><td>Flere grep, i prioritert rekkefølge</td></tr>
+<tr><td>Jeg ser</td><td>Hva bildet er</td></tr>
+<tr><td>Ledende linjer</td><td>Hvilke linjer som finnes og hva de peker mot</td></tr>
+<tr><td>Negativt rom</td><td>Om de tomme flatene gir luft eller er død plass</td></tr>
+<tr><td>Plassering</td><td>Tredjedeler og gylne snitt – hvilken vei motivet bør flyttes</td></tr>
+<tr><td>Inntil tre til</td><td>Dybde, lys, innramming, symmetri, balanse, horisont, bakgrunn eller kanter</td></tr>
+</tbody>
+</table></div>
+<div class="rules">
+  <div class="rule info"><div class="icon">ℹ</div><div>Hver del er merket <strong>Styrke</strong>, <strong>Svakhet</strong>, <strong>Ubrukt</strong> eller <strong>Finnes ikke</strong>.</div></div>
+  <div class="rule info"><div class="icon">ℹ</div><div>Over bildet: hvite stiplede linjer = tredjedeler, oransje = linjene coachen snakker om, sirkelen <strong>Motiv</strong> og den stiplede <strong>Forstyrrer</strong>.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>📁</strong> henter et bilde fra kamerarullen. <strong>↺ Nytt bilde</strong> starter på nytt.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div>To gjennomganger av samme bilde kan vektlegge ulikt. Er du i tvil: ta bildet igjen og se om rådet står seg.</div></div>
+</div>
+<div class="callout orange"><span class="callout-icon">⚠️</span><div class="callout-text"><strong>Dette kan appen ikke:</strong> vise dybdeskarphet eller bokeh, måle avstand (coachen sier «et skritt», aldri meter), virke uten nett og Tailscale, eller vise stående format.</div></div>
+
+</div></div>
     </div>
   </div>
 </div>
@@ -2197,6 +2429,8 @@ pause</div>
   <div class="rule warn"><div class="icon">!</div><div><strong>Cache-disk full?</strong> Resolve slutter å cache stille uten varsel. Sjekk ledig plass på Kingston NV2.</div></div>
   <div class="rule warn"><div class="icon">!</div><div><strong>GPU på 0% i Task Manager mens linjen er rød?</strong> Cache-prosessen har hengt — restart Resolve.</div></div>
   <div class="rule warn"><div class="icon">!</div><div><strong>Nukleært alternativ:</strong> Playback → Delete Render Cache → All. Tømmer alt og starter fra scratch.</div></div>
+  <div class="rule warn"><div class="icon">!</div><div><strong>Gammelt prosjekt hakker fortsatt?</strong> Lag et nytt, tomt prosjekt, ha begge åpne, merk alt i Media Pool i det gamle → <code>Ctrl+C</code> → bytt prosjekt → <code>Ctrl+V</code>. Bins, tidslinjer og grades blir med, og databasen blir fersk. Tryggere enn eksport/import av DRP.</div></div>
+  <div class="rule warn"><div class="icon">!</div><div><strong>Proxyer fra V: hakker?</strong> Sjekk om NAS-en kjører backup eller store kopijobber – de kan mette NAS-ens CPU.</div></div>
 </div>
 <div class="section-sub-header">🚀 Hva RTX 5060 Ti 16GB endrer</div>
 <div class="rules">
@@ -2954,6 +3188,7 @@ Global Requirements:
 </div>
 </div></div>
 <div class="sub-acc-item"><button class="sub-acc-trigger" onclick="toggleSubAcc(this)"><span>🧰 6.1.2 Verktøy og plattformer</span><span class="acc-chevron">▼</span></button><div class="sub-acc-content">
+<div class="callout orange"><span class="callout-icon">⚠️</span><div class="callout-text"><strong>Delvis utdatert.</strong> Verktøyvalgene her er fra før testene i nov.–des. 2026. Det jeg faktisk bruker nå, står i <strong>6.1.5 AI-video – hva til hva</strong>.</div></div>
 <div class="callout blue"><span class="callout-icon">🛠️</span><div class="callout-text">Oversikt over AI-verktøy du bruker aktivt. Test selv og oppdater vurderingene etter hvert.</div></div>
 <div class="section-sub-header">Mine plattformer</div>
 <div class="table-wrap"><table>
@@ -2978,6 +3213,7 @@ Global Requirements:
 <div class="callout orange"><span class="callout-icon">⚠️</span><div class="callout-text">AI-feltet endrer seg raskt. Oppdater denne seksjonen jevnlig når nye verktøy lanseres eller du tester noe nytt.</div></div>
 </div></div>
 <div class="sub-acc-item"><button class="sub-acc-trigger" onclick="toggleSubAcc(this)"><span>⚡ 6.1.3 Workflow AI + DaVinci</span><span class="acc-chevron">▼</span></button><div class="sub-acc-content">
+<div class="callout orange"><span class="callout-icon">⚠️</span><div class="callout-text"><strong>Delvis utdatert.</strong> Verktøyvalgene her er fra før testene i nov.–des. 2026. Det jeg faktisk bruker nå, står i <strong>6.1.5 AI-video – hva til hva</strong>.</div></div>
 <div class="callout blue"><span class="callout-icon">🤖</span><div class="callout-text">AI-generert materiale integreres i DaVinci som vanlig footage. Nøkkelen er å matche fps og bruke gode overganger for å skjule "AI-seams".</div></div>
 <div class="section-sub-header">Import og format</div>
 <div class="rules">
@@ -3035,6 +3271,60 @@ Global Requirements:
 </div>
 </div>
 </div></div>
+<div class="sub-acc-item"><button class="sub-acc-trigger" onclick="toggleSubAcc(this)"><span>🎭 6.1.5 AI-video – hva til hva</span><span class="acc-chevron">▼</span></button><div class="sub-acc-content">
+<div class="callout blue"><span class="callout-icon">🎭</span><div class="callout-text">Mine egne oppskrifter, bygd på 21 tester i nov.–des. 2026 (Eivind som Jesse James, meg i musikkvideo). Det beste er gratis og kjører lokalt på laptopen. <strong>Kalle kan gjøre alt dette</strong> – si bare hva du vil ha.</div></div>
+📄 <a href="https://regularivar.github.io/NesheiMedia-guide/images/ai-video/KATALOG-ai-video.pdf" target="_blank" rel="noopener noreferrer">Katalog over alle testene (PDF)</a> – bilde, verktøy, pris, prompt og karakter for hver test.
+<div class="section-sub-header">Hva bruker jeg til hva</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Jeg skal lage …</th><th>Bruk</th><th>Pris · tid</th></tr></thead>
+<tbody>
+<tr><td>Stemningsbilde uten replikk</td><td><strong>Lokal H3, full modell, 20 steg</strong></td><td>Gratis · ~30 min</td></tr>
+<tr><td>Nærbilde med replikk, ferdig film</td><td><strong>Lokal H3 full modell + lydlås + golden hour</strong></td><td>Gratis · ~50 min</td></tr>
+<tr><td>Utkast av replikk</td><td>Lokal H3 turbo + lydlås</td><td>Gratis · ~16 min</td></tr>
+<tr><td>Replikk når det haster</td><td>Higgsfield H3 2K eller Kling O3 (egen stemme, svakere synk)</td><td>~0,3–0,5 $</td></tr>
+<tr><td>Bytte ansikt i egne opptak</td><td><strong>Kling 4.0 Edit 720p</strong></td><td>~2 $ for 10 s</td></tr>
+<tr><td>Bytte ansikt i kjente filmer</td><td>Ingen god løsning – lag scenen helgenerert</td><td>–</td></tr>
+</tbody>
+</table></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:22px">
+  <figure style="margin:0;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;overflow:hidden"><img src="images/ai-video/kat_S2.jpg" alt="S2 Terrassen" loading="lazy" style="width:100%;display:block"><figcaption style="padding:10px 12px;color:var(--text2);font-family:var(--mono);font-size:11px">S2 – stemningsbilde, lokal H3: «den looken vi skal ha»</figcaption></figure>
+  <figure style="margin:0;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;overflow:hidden"><img src="images/ai-video/kat_A4.jpg" alt="A4 Replikk" loading="lazy" style="width:100%;display:block"><figcaption style="padding:10px 12px;color:var(--text2);font-family:var(--mono);font-size:11px">A4 – full modell + lydlås + golden hour: best av alle</figcaption></figure>
+  <figure style="margin:0;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;overflow:hidden"><img src="images/ai-video/kat_MV1.jpg" alt="MV1 Musikkvideoen" loading="lazy" style="width:100%;display:block"><figcaption style="padding:10px 12px;color:var(--text2);font-family:var(--mono);font-size:11px">MV1 – Kling 4.0 Edit på egne opptak: «Akkurat dette!»</figcaption></figure>
+</div>
+<div class="section-sub-header">Alltid</div>
+<div class="rules">
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Referansesett:</strong> 4 godkjente bilder av personen (front, to halvprofiler, profil).</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Full modell (20 steg) til ferdig film.</strong> Turbo (8 steg) gir glatt «AI-look».</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Lyset gir looken:</strong> <em>warm low sun from the side, golden hour, dust in the air, 35mm film look, shallow depth of field, muted contrast</em>.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Hud:</strong> <em>natural skin texture with visible pores, natural eyebrows</em>.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Klær fra referansen:</strong> <em>use only his face, beard and hair, not the grey t-shirt</em>.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Replikk:</strong> ordrett i prompten, på dialekt, i anførselstegn. Lydreferansen styrer bare stemmeklangen.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Ansiktsbytte (Kling 4.0 Edit):</strong> bare ansiktsbilder som referanse, ellers tas hår og kropp med.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div><strong>Ikke bruk:</strong> leppesynk lagt på etterpå, FaceFusion, Gemini Omni edit, ansiktsbytte på kjente skuespillere.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div><strong>Samtykke og merking:</strong> ha samtykke fra personen og merk AI-innhold ved publisering.</div></div>
+</div>
+<div class="section-sub-header">Promptmaler</div>
+<strong>Stemningsbilde</strong>
+<div style="background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:8px;padding:16px;font-family:var(--mono);font-size:11px;color:var(--text2);white-space:pre-wrap;line-height:1.7;max-height:260px;overflow-y:auto;margin-bottom:8px">&lt;Picture 1> … &lt;Picture 4> show the same man from the front, both three-quarter sides and in profile; use only his face, beard and hair, not the grey t-shirt. &lt;Picture 1> as a 1880s outlaw: medium close-up in three-quarter profile, he sits on a porch of a log cabin at dusk, looks out over the valley, then slowly turns his face fully to profile, wind moves his hair slightly, warm low sun from the side, dust in the air, 35mm film look, shallow depth of field</div>
+<strong>Replikk</strong>
+<div style="background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:8px;padding:16px;font-family:var(--mono);font-size:11px;color:var(--text2);white-space:pre-wrap;line-height:1.7;max-height:260px;overflow-y:auto;margin-bottom:8px">Images 1 to 4 show the same man from the front, both three-quarter sides and in profile; keep his exact face, natural eyebrows, beard and hair, but not the grey t-shirt. Evening in a cabin kitchen, … Close-up from the chest up, his face large in frame and sharp. He wears a dark wide-brimmed cowboy hat and a long dark coat. He leans toward a woman just off-camera, tips his hat low and says in a low conspiratorial voice, in Western Norwegian dialect: "Viss nokon spør etter meg, så har du ikkje sett meg." His lips clearly form each word. Warm low lamp light from the side, 35mm film look, shallow depth of field, natural skin texture with visible pores, static camera.</div>
+<strong>Ansiktsbytte i egen video</strong>
+<div style="background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:8px;padding:16px;font-family:var(--mono);font-size:11px;color:var(--text2);white-space:pre-wrap;line-height:1.7;max-height:260px;overflow-y:auto;margin-bottom:8px">In the video, replace only the face of the man with the face from the reference images (front view and profile of the same man). Use the reference only for the face: eyes, eyebrows, nose, mouth, beard, skin tone [and glasses]. Do not take the hair or body from the reference. Keep his own hair, body and clothes exactly as in the video. Keep every movement and its timing, the camera, the lighting, the colour grade, the letterbox bars and the room unchanged.</div>
+<div class="section-sub-header">Gjør det selv – stemningsbilde lokalt</div>
+<div class="steps">
+  <div class="step"><div class="step-num">01</div><div class="step-content">Start <strong>ComfyUI-Ivar</strong> i Comfy Desktop på laptopen (appen åpen er ikke nok).</div></div>
+  <div class="step"><div class="step-num">02</div><div class="step-content">Åpne <strong>AI Video Studio</strong> i Resolve → motor ComfyUI på laptopen → modell MiniMax H3 Omni. Trykk <em>Connect</em> hvis laptopen har vært startet på nytt.</div></div>
+  <div class="step"><div class="step-num">03</div><div class="step-content">Legg inn de 4 bildene fra referansesettet og lim inn prompten. Beskriv én rolig bevegelse og lyset.</div></div>
+  <div class="step"><div class="step-num">04</div><div class="step-content">768p og 4 s (512p er en rask kladd på ~5 min). Generate.</div></div>
+</div>
+<div class="section-sub-header">Ord</div>
+<div class="param-row"><span class="param-name">Lydlås</span><span class="param-val">Stemmen legges inn før videoen lages, så munnen følger ordene</span></div>
+<div class="param-row"><span class="param-name">Helgenerert</span><span class="param-val">Hele bildet lages av AI, ingen originalvideo</span></div>
+<div class="param-row"><span class="param-name">Ansiktsbytte</span><span class="param-val">Ekte video beholdes, bare ansiktet byttes</span></div>
+<div class="param-row"><span class="param-name">Steg</span><span class="param-val">Hvor mange ganger modellen pusser på bildet (20 = full, 8 = turbo)</span></div>
+<div class="param-row"><span class="param-name">Seed</span><span class="param-val">Samme seed + prompt = nesten samme video</span></div>
+
+</div></div>
 </div>
 <div class="section-sub-header">Tutorial-videoer – sammendrag</div>
 <p style="font-size:13px;color:var(--text2);line-height:1.6;margin:0 0 12px">Importert fra Notion-eksport 2026-06-11. Hver video har kort sammendrag + nøkkelteknikker. For full prompt-oversikt og steg-for-steg, se de originale Notion-tutorial-sidene eller kjør videoen.</p>
@@ -3054,27 +3344,265 @@ Global Requirements:
 </div>
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">6.3</span><span>⚙️ Ivars AI-oppsett</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
-<div class="placeholder">
-<div class="placeholder-icon">⚙️</div>
-<div class="placeholder-text">// INNHOLD KOMMER</div>
+<div class="callout blue"><span class="callout-icon">⚙️</span><div class="callout-text">Tre maskiner, tre typer agenter og ett felles minne. Vaulten i Obsidian er fasit for alt.</div></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Maskin</th><th>Rolle</th></tr></thead>
+<tbody>
+<tr><td><strong>Stue-PC</strong> (IVAR-ASUS-STUE)</td><td>Står på hele døgnet. Kjører Hermes-crewet, minnet (Hindsight og GBrain) og Grok-proxyen.</td></tr>
+<tr><td><strong>Kontor-PC</strong> (IVAR-DESKTOP-KO)</td><td>Daglig arbeid: DaVinci, Claude Code (Klaus og Kalle), Kalle-broen til Assist.</td></tr>
+<tr><td><strong>NAS</strong></td><td>Vaulten, Bibelen og verktøyene på <span class="drive-badge">B:\</span>. KLIPP-agenten og registeret for CREATE.</td></tr>
+</tbody>
+</table></div>
+<div class="cards">
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#4f8ef7"></span>🤖 Hermes-crewet</div><ul><li>Dave, Iris, Scout, Spark og Coach</li><li>Telegram, Desktop og dashboard</li><li>Se 6.4</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#34d399"></span>💻 Klaus</div><ul><li>Claude Code for kode, filer og vault</li><li>Se 6.5</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#fb923c"></span>🎬 Kalle</div><ul><li>Claude Code for DaVinci og klipp</li><li>Skriver manus og klipper</li><li>Se 6.6</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#c084fc"></span>🧠 Felles minne</div><ul><li>Agora deles av alle</li><li>GBrain søker i vaulten</li><li>Vaulten er fasit (se underfanene)</li></ul></div>
+</div>
+<div class="sub-accordion">
+<div class="sub-acc-item"><button class="sub-acc-trigger" onclick="toggleSubAcc(this)"><span>🧠 Vaulten – hjernen i AI-oppsettet</span><span class="acc-chevron">▼</span></button><div class="sub-acc-content">
+<div class="callout blue"><span class="callout-icon">🧠</span><div class="callout-text"><strong>Vaulten</strong> er Obsidian-basen der alt jeg vet og jobber med er skrevet ned: prosjekter, systemer, utstyr, rutiner – og teksten til denne guiden. Agentene mine (Hermes-crewet og Klaus) leser og skriver i den samme vaulten, så kunnskapen vokser over tid i stedet for å bli funnet på nytt i hver samtale.</div></div>
+</div></div>
+<div class="sub-acc-item"><button class="sub-acc-trigger" onclick="toggleSubAcc(this)"><span>🗂️ Strukturen – hvor ting hører hjemme</span><span class="acc-chevron">▼</span></button><div class="sub-acc-content">
+<div class="cards">
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#4f8ef7"></span>Tre lag</div><ul><li><code>raw-sources/</code> – innkommende, ubearbeidet materiale</li><li><code>wiki/</code> – strukturerte sider</li><li><code>wiki/schema/</code> – reglene for hvordan alt vedlikeholdes</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#34d399"></span>Globale filer i roten</div><ul><li><code>INDEX</code> – kartet</li><li><code>NOW</code> – hva skjer nå</li><li><code>TASKS</code> – hva skal gjøres</li><li><code>LOG</code> – hva ble gjort</li><li><code>HANDOFF</code> – stafettpinne mellom agentøkter</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#fb923c"></span>Per prosjekt eller system</div><ul><li><code>OVERVIEW</code> – hva det er</li><li><code>STATUS</code> – hvor det står (eneste statuskilde)</li><li><code>TASKS</code> – oppgavene</li><li><code>LOG</code> – historikk</li><li><code>GUIDE</code> – én samlet, ferdig guide</li></ul></div>
+</div>
+<div class="section-sub-header">Én mappe, ett spørsmål</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Spørsmål</th><th>Mappe</th></tr></thead>
+<tbody>
+<tr><td>Har det mål og slutt?</td><td><code>wiki/_projects/</code></td></tr>
+<tr><td>Kjører det og må driftes?</td><td><code>wiki/_systemer/</code></td></tr>
+<tr><td>Noe jeg eier (hus, bil, maskiner)?</td><td><code>wiki/eiendeler/</code></td></tr>
+<tr><td>Meg og helsa?</td><td><code>wiki/personlig/</code></td></tr>
+<tr><td>Slik jeg jobber?</td><td><code>wiki/workflow/</code> – her bor Bibelen</td></tr>
+<tr><td>Forklarer det hva noe er?</td><td><code>wiki/concepts/</code></td></tr>
+<tr><td>Parkert, kan tas opp igjen?</td><td><code>tasks/DVALE/</code></td></tr>
+<tr><td>Ferdig eller erstattet?</td><td><code>_ARKIV/</code></td></tr>
+</tbody>
+</table></div>
+<div class="section-sub-header">Reglene som holder den ryddig</div>
+<div class="rules">
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Én kilde per fakta.</strong> Oppdater siden som eier faktaene og lenk til den – aldri en ny «fasit»-kopi.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Aldri slett – arkiver.</strong> Alt utdatert går til <code>_ARKIV/</code> i roten, i mappe per opphav, med dato foran filnavnet.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Råkilder slettes etter ingest</strong> – først når innholdet er lagt inn i wikien og kontrollert.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div><strong>Historiske filer skrives aldri om.</strong> Gamle logger, handoffs og rapporter står som de er.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div><strong>Etter at en agent har flyttet filer:</strong> lukk fanene i Obsidian uten å lagre og trykk <code>Ctrl+R</code>. Ellers kan en spøkelsesfane gjenskape fila som duplikat.</div></div>
+</div>
+<div class="callout green"><span class="callout-icon">💡</span><div class="callout-text"><strong>La Obsidian stå åpent på hovedmaskinen.</strong> Når agentene skriver direkte til vaulten på <span class="drive-badge">B:\</span>, synkes endringene videre til Mac og iPhone bare mens Obsidian kjører der.</div></div>
+</div></div>
+<div class="sub-acc-item"><button class="sub-acc-trigger" onclick="toggleSubAcc(this)"><span>☑️ Oppgavesystemet</span><span class="acc-chevron">▼</span></button><div class="sub-acc-content">
+<div class="callout blue"><span class="callout-icon">☑️</span><div class="callout-text"><strong>Én oppgave, ett sted.</strong> Hver oppgave bor i TASKS-fila til prosjektet eller systemet den hører til, og krysses av der. Mappa <code>tasks/</code> er bare innholdsfortegnelsen.</div></div>
+<div class="rules">
+  <div class="rule ok"><div class="icon">✓</div><div><strong>SHORT-TO-DO</strong> og <strong>LANGSIKTIGE-PROSJEKTER</strong> lenker til prosjektenes TASKS – de kopierer aldri oppgavetekst.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>BACKLOG</strong> er unntaket: løse oppgaver som ikke hører til noe prosjekt.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>PROSJEKTOVERSIKT</strong> viser områdene, med en telling som lages automatisk.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div><strong>Ingen tall skrevet for hånd</strong> («3 av 5 ferdig» blir alltid gammelt).</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div><strong>Ingen datoer som frist i oppgaveteksten.</strong></div></div>
+</div>
+<div class="section-sub-header">Slik holdes listene ærlige</div>
+<div class="steps">
+  <div class="step"><div class="step-num">01</div><div class="step-content"><strong>Ved logging</strong> («logg dette») søker agenten opp det som ble gjort i alle TASKS-filer og krysser det av der det bor.</div></div>
+  <div class="step"><div class="step-num">02</div><div class="step-content"><strong>Hver natt</strong> kjører Iris oppgavesjekken (<code>task-lint.py</code>) stille, og sier bare fra ved funn.</div></div>
+  <div class="step"><div class="step-num">03</div><div class="step-content"><strong>Hver søndag</strong> kjører Iris full sjekk. Finner den noe – passerte frister, duplikater, ferdig i LOG men åpen i TASKS – lager den en <strong>GJENNOMGANG</strong>-fil i <code>tasks/</code>.</div></div>
+  <div class="step"><div class="step-num">04</div><div class="step-content"><strong>Jeg går gjennom fila:</strong> kryss av det som er gjort, skriv <code>drop</code> bak det som ikke trengs, la resten stå. Spørsmål besvares med <strong>ja</strong> eller <strong>nei</strong>, ikke en hake.</div></div>
+  <div class="step"><div class="step-num">05</div><div class="step-content"><strong>Si fra til en agent</strong>, så oppdaterer den listene og arkiverer gjennomgangen.</div></div>
 </div>
 </div></div>
+<div class="sub-acc-item"><button class="sub-acc-trigger" onclick="toggleSubAcc(this)"><span>🔍 Søk – GBrain og Agora</span><span class="acc-chevron">▼</span></button><div class="sub-acc-content">
+<div class="cards">
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#4f8ef7"></span>GBrain</div><ul><li>Søk i alt som står skrevet i vaulten</li><li>Gir avsnittet og hvilken fil det står i</li><li>Bare lesing; indeksen er opptil en time gammel</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#34d399"></span>Agora</div><ul><li>Felles minne mellom alle agentene</li><li>Hva jeg har sagt til Dave, Iris, Claude-chatten eller Klaus</li><li>Hva som ble <em>sagt</em>, ikke hva som er besluttet</li></ul></div>
+</div>
+<div class="rules">
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Vaulten er fasit.</strong> Spriker GBrain eller Agora med fila, er det fila som gjelder.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Agora får bare noe når jeg ber om det</strong> («legg dette i Agora»).</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Spørsmål om meg selv?</strong> Agentene sjekker Agora, ikke bare sitt eget minne.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Spørsmål om status eller en beslutning?</strong> Vaulten og GBrain.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Logg arbeidet i vaulten.</strong> Minnet husker samtaler, ikke hva som er verifisert.</div></div>
+  <div class="rule info"><div class="icon">ℹ</div><div>Hermes-agentenes eget minne og hvordan Agora brukes i praksis: se 6.4.</div></div>
+</div>
+</div></div>
+<div class="sub-acc-item"><button class="sub-acc-trigger" onclick="toggleSubAcc(this)"><span>📖 Slik oppdateres denne guiden</span><span class="acc-chevron">▼</span></button><div class="sub-acc-content">
+<div class="callout blue"><span class="callout-icon">📖</span><div class="callout-text"><strong>Markdown i vaulten er kilden.</strong> Teksten til Bibelen ligger i vaulten, ett kapittel per markdown-fil. Nettsiden og Bibelen i Assist bygges fra den – de redigeres aldri for hånd.</div></div>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Hva</th><th>Hvor</th><th>Rolle</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Teksten</strong></td><td><code>bibelen/01–08-*.md</code> i vaulten</td><td>Kilden</td></tr>
+<tr><td>2</td><td>Nettsiden</td><td>Repoet <code>NesheiMedia-guide</code> → GitHub Pages</td><td>Bygges fra 1</td></tr>
+<tr><td>3</td><td>Bibelen i Assist</td><td><code>kunnskap-guide.js</code> → assistapp.no</td><td>Bygges fra 2</td></tr>
+<tr><td>4</td><td>BIBEL-chatten</td><td>Leser 3</td><td>Ingen egen kopi</td></tr>
+</tbody>
+</table></div>
+<div class="section-sub-header">To måter å endre på</div>
+<div class="steps">
+  <div class="step"><div class="step-num">01</div><div class="step-content"><strong>I Assist (vanligst):</strong> ✏️ Rediger på en seksjon → skriv → <strong>Publiser</strong>. En liten tjeneste på NAS-en skriver markdown-fila, bygger nettsiden og Assist, og pusher begge.</div></div>
+  <div class="step"><div class="step-num">02</div><div class="step-content"><strong>For hånd (Obsidian eller agent):</strong> rett markdown-fila → <code>node tools/build-from-md.js</code> i repoet → push → bygg Assist (<code>node scripts/build-kunnskap.js</code>, øk cache-versjonen, kjør testene) → push. Alt i samme økt.</div></div>
+</div>
+<div class="rules">
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Bilder</strong> ligger bare i repoets <code>images/</code>. Markdown viser dem med full GitHub Pages-URL, så de vises i Obsidian også.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Feil i markdown stopper bygget</strong> med seksjon og linjenummer før noe publiseres.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Alt kan angres:</strong> nettsiden og Assist med <code>git revert</code>, markdown via vaultens git-historikk.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div><strong>Ikke rediger <code>index.html</code>-seksjonene eller <code>kunnskap-guide.js</code> for hånd.</strong> De overskrives ved neste bygg.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div><strong>Ingen kopier av nettsiden</strong> andre steder enn i repoet.</div></div>
+</div>
+</div></div>
+</div>
+
+</div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">6.4</span><span>🤖 Hermes Agent</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
-<div class="callout blue"><span class="callout-icon">🤖</span><div class="callout-text">Jeg bruker <strong>Hermes Agent</strong> til et lite team av AI-agenter som kjører på stue-PC-en (IVAR-ASUS-STUE, WSL2).</div></div>
+<div class="callout blue"><span class="callout-icon">🤖</span><div class="callout-text"><strong>Hermes Agent</strong> (NousResearch) kjører et lite team av AI-agenter på stue-PC-en (IVAR-ASUS-STUE). Alt bor i én Docker-container, og den står på hele døgnet. Hver agent er en egen profil med sin egen instruks (<code>SOUL.md</code>), sine egne nøkler og sin egen Telegram-bot.</div></div>
 <div class="section-sub-header">Hvem gjør hva</div>
-<ul><li><strong>Dave</strong> – koordinator. Prioriterer, analyserer og delegerer.</li><li><strong>Iris</strong> – stille admin. Rapporter, cron-jobber og vaulten.</li><li><strong>Scout</strong> – speider video og research.</li><li><strong>Spark</strong> – kreativt arbeid, manus og idéer.</li><li><strong>Hex</strong> – kode og scripts.</li><li><strong>Coach</strong> – ADHD-støtte, fokus og sjekk-inn.</li></ul>
-<div class="section-sub-header">Slik henger det sammen</div>
-<ul><li>Jeg snakker med dem via Telegram og Hermes-dashboardet.</li><li>Alle leser og skriver i Obsidian-vaulten, og deler minne gjennom Agora.</li><li>Modeller, drift og detaljer: vaulten, <code>wiki/_systemer/system-hermes-crew/</code>.</li></ul>
+<div class="cards">
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#4f8ef7"></span>🧭 Dave</div><ul><li>Koordinator og sjef for crewet</li><li>Prioriterer, analyserer og delegerer</li><li>Gjør vault-arbeid og sier imot</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#34d399"></span>🗂️ Iris</div><ul><li>Stille admin</li><li>Morgen- og kveldsrapport, nattlig helsesjekk</li><li>Daglig vault-ingest og ukentlig lenkesjekk</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#fb923c"></span>🔭 Scout</div><ul><li>Speider video og research</li><li>Leser TikTok-samlinger og fordeler videre</li><li>Analyserer ikke fortellergrep</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#c084fc"></span>🎥 Spark</div><ul><li>Filmeren: kamera, komposisjon og lys</li><li>Skuddliste, lysoppsett og storyboard</li><li>Jobber i CREATE i Assist</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#22d3ee"></span>🫶 Coach</div><ul><li>ADHD-støtte</li><li>Én konkret handling om gangen</li><li>Sjekk-inn og body double</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#f472b6"></span>🛠️ Hex</div><ul><li>Kode og scripts</li><li>Parkert: kodingen gjøres med Klaus</li></ul></div>
+</div>
+<div class="section-sub-header">Slik snakker jeg med dem</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Flate</th><th>Brukes til</th></tr></thead>
+<tbody>
+<tr><td>Hermes Desktop</td><td>Vanlige samtaler fra alle PC-ene. Logg inn med <strong>Sign in</strong> over Tailscale.</td></tr>
+<tr><td>Telegram</td><td>Raske beskjeder når jeg er borte fra PC-en. Hver agent har sin egen bot.</td></tr>
+<tr><td>Dashboard (<code>:9119</code>)</td><td>Skills, cron, innstillinger og gamle samtaler.</td></tr>
+<tr><td>Assist</td><td>«Send til Spark» i CREATE og BIBEL-chatten går via Hermes.</td></tr>
+</tbody>
+</table></div>
+<div class="rules">
+  <div class="rule info"><div class="icon">ℹ</div><div>Samme agent i Telegram og Desktop er <strong>to ulike samtaler</strong>. Tråden følger ikke med, men minnet gjør det.</div></div>
+  <div class="rule info"><div class="icon">ℹ</div><div>Modellbytte i Telegram (<code>/model</code>) og dashboardet er permanent. Modellvalget i Desktop gjelder bare Desktop.</div></div>
+</div>
+<div class="section-sub-header">Minnet – fire lag</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Lag</th><th>Svarer på</th><th>Hvem</th></tr></thead>
+<tbody>
+<tr><td><strong>Privat minne</strong> (Hindsight)</td><td>«Hva snakket vi om?»</td><td>én agent</td></tr>
+<tr><td><strong>Agora</strong> (Hindsight)</td><td>«Hva ble sagt et annet sted?»</td><td>alle agentene, også Klaus og Claude</td></tr>
+<tr><td><strong>GBrain</strong></td><td>«Hva står skrevet, hva er bestemt?»</td><td>søk i vaulten</td></tr>
+<tr><td><strong>Vaulten</strong></td><td>fasit</td><td>meg</td></tr>
+</tbody>
+</table></div>
+<div class="rules">
+  <div class="rule ok"><div class="icon">✓</div><div><strong>Vaulten vinner alltid.</strong> Minnet husker hva som ble <em>sagt</em>, ikke hva som ble besluttet.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>Minne er destillerte fakta, ikke selve samtalen. Det erstatter ikke <code>/resume</code> i Claude Code.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>GBrain er ikke et minne. Den søker i vaulten og sier hvilken fil svaret står i. Indeksen er opptil en time gammel.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div>Et verktøy brukes ikke før agentens <code>SOUL.md</code> sier når det skal brukes. Koblet til er ikke nok.</div></div>
+</div>
+<div class="section-sub-header">Agora – bevisst overlevering</div>
+Agora er det felles minnet. Det fylles bare når jeg ber om det, så det holdes lite og uten støy.
+<div class="steps">
+  <div class="step"><div class="step-num">01</div><div class="step-content">Til Dave: «Legg dette om CD-spilleren i Agora, jeg vil ta det videre med Claude.»</div></div>
+  <div class="step"><div class="step-num">02</div><div class="step-content">Senere, til Claude eller Klaus: «Jeg snakket med Dave om en CD-spiller.»</div></div>
+  <div class="step"><div class="step-num">03</div><div class="step-content">Det virker begge veier. Alle agentene ser det samme i Agora.</div></div>
+</div>
+<div class="section-sub-header">Spark i CREATE</div>
+<div class="rules">
+  <div class="rule ok"><div class="icon">✓</div><div>I Assist limer jeg inn et bilde i moodboardet og trykker <strong>«→ Gjør til skudd»</strong>. Skuddet venter da på Spark.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>Ber jeg Spark ta skuddene, tar han <strong>alle ventende samtidig</strong>: utsnitt, hva og når/hvor.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>Etter en skuddliste skriver han 3–5 korte <strong>«Kom i gang»</strong>-punkter, som «hent kameraet» og «sett på 35 mm».</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div>Spark endrer aldri navn på videoer og lager ikke prosjekter.</div></div>
+</div>
+<div class="section-sub-header">TikTok-køene</div>
+Jeg legger en video i riktig TikTok-samling. Resten tar systemet.
+<div class="table-wrap"><table>
+<thead><tr><th>Samling</th><th>Til</th><th>Innhold</th></tr></thead>
+<tbody>
+<tr><td><strong>KALLE</strong></td><td>Kalle</td><td>«Dette vil jeg lage»</td></tr>
+<tr><td><strong>SPARK</strong></td><td>Spark</td><td>Kamera og lys jeg vil øve på</td></tr>
+<tr><td><strong>DAVINCI-TIPS</strong></td><td>Kalle</td><td>Tutorials og ting å teste i DaVinci</td></tr>
+<tr><td><strong>SCOUT</strong></td><td>Scout</td><td>Blandet. Scout fordeler til de tre andre</td></tr>
+</tbody>
+</table></div>
+<div class="rules">
+  <div class="rule warn"><div class="icon">⚠</div><div>Køene må være <strong>offentlige</strong> mens de leses.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div><strong>Aldri slett og lag en kø på nytt.</strong> Da endres lenken. Flytt heller en bunke til en «SLETT»-samling.</div></div>
+</div>
+<div class="section-sub-header">Huskeliste</div>
+<div class="rules">
+  <div class="rule ok"><div class="icon">✓</div><div>Etter strømbrudd eller restart: <strong>logg inn på stue-PC-en</strong>. Ingenting starter før noen logger inn. Agentene svarer etter 3–5 minutter.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>Endrer noen en agents instruks eller innstillinger, må Hermes <strong>restartes</strong>. En ny samtale er ikke nok.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div>Grok deler ukekvote med min egen Grok-bruk. Er kvoten tom, feiler BIBEL-chatten og Iris til uka er over.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div>Nøkler og passord ligger aldri i vaulten, i SOUL eller i chat.</div></div>
+  <div class="rule info"><div class="icon">ℹ</div><div>Agentene kan ikke selv endre sin egen konfig. Det går via Klaus eller meg.</div></div>
+</div>
+
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">6.5</span><span>💻 Claude Code / Klaus</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 <div class="callout blue"><span class="callout-icon">💻</span><div class="callout-text"><strong>Claude Code</strong> er Anthropics kodeagent i terminalen. Min heter <strong>Klaus</strong>.</div></div>
 <ul><li>Klaus gjør kode-, fil- og vaultarbeid: Assist-appen, denne guiden, scripts og rydding.</li><li>Kjører på alle maskinene mine. Skills og innstillinger deles via <code>B:\</code>.</li><li>Faste regler står i en global <code>CLAUDE.md</code>. Klaus logger arbeidet sitt i vaulten.</li><li>Klaus og Hermes-agentene deler minne gjennom Agora.</li></ul>
 </div></div>
-      <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">6.6</span><span>📱 Telegram-agenter</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
+      <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">6.6</span><span>🎬 Kalle – DaVinci-agenten</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
+<div class="callout blue"><span class="callout-icon">🎬</span><div class="callout-text"><strong>Kalle</strong> er min editor-assistent i DaVinci Resolve. Han klipper, organiserer, lager grafikk og AI-video, og er den jeg snakker med om det kreative. Han kjører i Claude Code på kontor-PC-en og styrer Resolve direkte gjennom Blackmagics innebygde MCP-server.</div></div>
+<div class="section-sub-header">Starte Kalle</div>
+<div class="steps">
+  <div class="step"><div class="step-num">01</div><div class="step-content">Trykk <strong>Start_DaVinci_MCP</strong> (Start-menyen eller Stream Deck). Den åpner Resolve og Claude Code i Kalles mappe med tilgang til P:.</div></div>
+  <div class="step"><div class="step-num">02</div><div class="step-content">Si hvilket prosjekt vi jobber i. Navnet må stemme med mappenavnet på P:.</div></div>
+  <div class="step"><div class="step-num">03</div><div class="step-content">Kalle leser <code>AI-HELP\prosjekt.md</code> og <code>logg.md</code> i prosjektet, og skriver i loggen når økta er ferdig.</div></div>
+</div>
+<div class="rules">
+  <div class="rule warn"><div class="icon">⚠</div><div>Start alltid fra Kalles mappe (<code>E:\_DAVINCI RESOLVE\DaVinci Resolve_MCP</code>), aldri fra <code>NOTATER</code>. Minnet følger mappa.</div></div>
+  <div class="rule info"><div class="icon">ℹ</div><div>Higgsfield og ElevenLabs er av som standard (de koster tokens i hver økt). Trengs de: skriv <code>/mcp</code>, velg tjenesten og <em>Enable</em>.</div></div>
+</div>
+<div class="section-sub-header">Fra idé til rough cut</div>
+<div class="steps">
+  <div class="step"><div class="step-num">01</div><div class="step-content">📱 Jeg lagrer videoer jeg liker i TikTok-profilen. Det er idébanken min.</div></div>
+  <div class="step"><div class="step-num">02</div><div class="step-content">🔗 Jeg gir Kalle <strong>én lenke og et tema</strong>. Han laster ned og ser videoen selv.</div></div>
+  <div class="step"><div class="step-num">03</div><div class="step-content">💬 Vi snakker om hva vi skal låne og hva som skal bli vårt eget. Han skriver stilen inn i stilbiblioteket.</div></div>
+  <div class="step"><div class="step-num">04</div><div class="step-content">🎙️ Velg stemme før manus. Etter ja til manus bygger han grovklippet ferdig i én økt: VO (ElevenLabs → Applio), REA, SFX, plakater og tidslinje.</div></div>
+</div>
+<div class="section-sub-header">Hva Kalle kan</div>
+<div class="cards">
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#4f8ef7"></span>✂️ Klipp</div><ul><li>Grovklipp fra manus, storytelling 4:5</li><li>Selects, slow motion og sortering</li><li>Bins, klippfarger og tidslinjer</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#34d399"></span>🎨 Grade og lyd</div><ul><li>CDL, color groups, LUT, PowerGrade, DCTL</li><li>Matching mot referansebilder</li><li>Fairlight via <code>.drt</code>-maler</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#fb923c"></span>🖼️ Grafikk</div><ul><li>AVIS, DYBDE, TEGNING, MOTION</li><li>Gratis og lokalt, 1080×1350</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#c084fc"></span>🎭 AI-video</div><ul><li>Helgenererte scener og replikker</li><li>Ansiktsbytte i egne opptak</li><li>Se 6.1.5</li></ul></div>
+</div>
+<div class="section-sub-header">Fire grafikkstiler</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Stil</th><th>Hva du får</th><th>Hvordan</th></tr></thead>
+<tbody>
+<tr><td><strong>AVIS</strong></td><td>Vox-stil: avisutklipp, rasterperson, tusj og understrek</td><td>Oppskrift – billig å endre</td></tr>
+<tr><td><strong>DYBDE</strong></td><td>Cinematic 3D-collage: bilder og revne papirlag i dybden, titler (kan bli Text+)</td><td>Oppskrift – billig å endre</td></tr>
+<tr><td><strong>TEGNING</strong></td><td>Illustrasjon i 83 stiler (blåkopi, linosnitt, blyant …), kan tegnes fram</td><td>Skreddersøm – ny kode hver gang</td></tr>
+<tr><td><strong>MOTION</strong></td><td>Kart, årstall som teller, animert tekst</td><td>Skreddersøm – ny kode hver gang</td></tr>
+</tbody>
+</table></div>
+<div class="rules">
+  <div class="rule info"><div class="icon">💡</div><div><strong>Skreddersøm:</strong> forklar før han bygger – hva som skal vises, hvor i filmen og hvor lenge, stil, tekst i bildet (nøyaktig stavet), hva som må være riktig.</div></div>
+  <div class="rule info"><div class="icon">💡</div><div>Usikker på stil? Be om <strong>3 stillbilder</strong> først.</div></div>
+  <div class="rule info"><div class="icon">💡</div><div><strong>Billigst:</strong> ny økt per grafikkjobb, Sonnet til AVIS/DYBDE, Opus bare til nye ting, samle endringer i én melding.</div></div>
+</div>
+<div class="section-sub-header">Faste kommandoer</div>
+<div class="rules">
+  <div class="rule ok"><div class="icon">✓</div><div><strong>«Finn det beste i [prosjekt]»</strong> → <code>Navn_SELECTS</code> med alle slow motion-klipp (bin <code>01_MEDIA/SLOWMO</code>, Orange), kronologisk, uten lyd.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div><strong>«Gjør slow motion»</strong> → 50 fps-klipp til 25 fps på klippnivå, lyden av, Orange, inn i <code>SLOWMO</code> (se 3.1).</div></div>
+</div>
+<div class="section-sub-header">Regler</div>
+<div class="rules">
+  <div class="rule warn"><div class="icon">⚠</div><div><strong>Kalle sletter aldri filer.</strong> Bare egne store render-mellomfiler etter eksport.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div><strong>Masseimport gjør jeg selv.</strong> Kalle organiserer etterpå.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div><strong>Destruktive ting i Resolve</strong> (slette bins, overskrive tidslinjer) bare etter ja.</div></div>
+  <div class="rule info"><div class="icon">ℹ</div><div>Kalle ser renderte bilder av tidslinjen, men ikke scopes live.</div></div>
+  <div class="rule info"><div class="icon">ℹ</div><div>Generell kode, vaulten og Assist er Klaus sitt område (6.5).</div></div>
+</div>
+
+</div></div>
+      <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">6.7</span><span>📱 Telegram-agenter</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 <div class="callout blue"><span class="callout-icon">📱</span><div class="callout-text">Hver Hermes-agent har sin egen Telegram-bot. Det er aktivt, men jeg bruker det lite.</div></div>
 <ul><li>Nyttig til raske spørsmål og beskjeder når jeg er borte fra PC-en.</li><li>Det meste av arbeidet skjer i dashboardet, i vaulten eller med Klaus.</li></ul>
+<div class="section-sub-header">Rapportgruppa</div>
+<div class="rules">
+  <div class="rule info"><div class="icon">ℹ</div><div>Automatiske rapporter fra Iris kommer i Telegram-gruppa <strong>Hermes rapporter & drift 🛠</strong>, ikke i Dave-chatten.</div></div>
+  <div class="rule info"><div class="icon">ℹ</div><div>Ett emne per type: morgenrapport, kveldsrapport, nattlig helsesjekk, vault-ingest, vault-lint og AI-forbruk.</div></div>
+  <div class="rule warn"><div class="icon">⚠</div><div>Ikke slett og lag et emne på nytt. Da får det ny ID, og rapportene havner feil.</div></div>
+</div>
 </div></div>
-      <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">6.7</span><span>🛠️ AI-verktøy og abonnementer</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
+      <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">6.8</span><span>🛠️ AI-verktøy og abonnementer</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 <div class="placeholder">
 <div class="placeholder-icon">🛠️</div>
 <div class="placeholder-text">// INNHOLD KOMMER</div>
@@ -3603,7 +4131,8 @@ Global Requirements:
 </div>
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">8.7</span><span>💡 Lys</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
-<div class="callout blue"><span class="callout-icon">💡</span><div class="callout-text"><strong>Lysutstyr Ivar eier.</strong> Dette er foreløpig en ren utstyrsliste. Det kommer en egen praktisk del senere med hvordan lysene brukes i konkrete oppsett.</div></div>
+<div class="callout blue"><span class="callout-icon">💡</span><div class="callout-text"><strong>Lysutstyr Ivar eier.</strong> Hvor lysene ligger, står i HVOR ER i Assist. Praktiske oppsett kommer senere.</div></div>
+<div class="section-sub-header">💡 Utstyr</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Utstyr</th><th>Type</th><th>Bruk / notat</th></tr></thead>
 <tbody>
@@ -3619,28 +4148,93 @@ Global Requirements:
 <tr><td><strong>BTFOOR RGB Photography Video Light Stick</strong></td><td>RGB light stick + barndoors</td><td>Praktisk som kantlys, bakgrunnslys eller kreativ farge.</td></tr>
 <tr><td><strong>2 x SIRUI 30W Pixel Tube Light T30</strong></td><td>Pixel tube lights + attachable grid</td><td>To rørlys for bakgrunn, edge, praktisk lys og RGB-effekter.</td></tr>
 <tr><td><strong>Flag panel 75x90cm</strong></td><td>Flag/reflektor</td><td>Sort, hvit, sølv og gull. Brukes til negativ fill, refleks og lyskontroll.</td></tr>
+<tr><td><strong>2 x Ulanzi VL49 RGB</strong></td><td>RGB pocket lights</td><td>Små lommelys for effekt, praktisk lys og bakgrunn.</td></tr>
+<tr><td><strong>Ulanzi røykmaskin</strong></td><td>Røykmaskin</td><td>Røyk og atmosfære i lyset.</td></tr>
 <tr><td><strong>Tripod weight</strong></td><td>Vekt/sikring</td><td>Stabiliserer lysstativ, spesielt med softbox eller boom.</td></tr>
 <tr><td><strong>Diverse lette lys-tripods</strong></td><td>Lysstativ</td><td>Overlapper med stativseksjonen, men hører også til lysoppsettet.</td></tr>
 </tbody>
 </table></div>
-<div class="callout orange"><span class="callout-icon">⏳</span><div class="callout-text"><strong>Kommer senere:</strong> egen praktisk del med hvordan lysene brukes i talking head, produkt/B-roll, intervju og små studio-oppsett.</div></div>
+
+<div class="callout orange"><span class="callout-icon">⏳</span><div class="callout-text"><strong>Kommer senere:</strong> praktiske oppsett: talking head, produkt/B-roll, intervju og små studio-oppsett.</div></div>
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">8.8</span><span>💻 Edit & Datautstyr</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
-<div class="callout blue"><span class="callout-icon">💻</span><div class="callout-text">Edit-maskiner og datautstyr i NesheiMedia-riggen. Denne seksjonen er foreløpig og skal skrives mer om senere.</div></div>
-<div class="section-sub-header">🖥️ IVAR-LAPTOP</div>
+<div class="callout blue"><span class="callout-icon">💻</span><div class="callout-text"><strong>Maskinene og datautstyret i NesheiMedia-riggen.</strong> Kontor-PC-en er hovedmaskinen. Laptopen står i boden som PC 2 for render og kopiering, og blir med på reise. NAS-en og nettverksdiskene står i 1.5.</div></div>
+<div class="section-sub-header">🖥️ Maskiner</div>
 <div class="cards">
-  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#f472b6"></span>🖥 IVAR-DESKTOP</div><ul><li>Hovedmaskin / stasjonær edit-maskin</li><li>GPU: MSI GeForce RTX 5060 Ti 16G VENTUS 2X OC PLUS</li><li>VRAM: 16 GB</li><li>Mer innhold kommer når seksjonen skrives om.</li></ul></div>
-  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#4f8ef7"></span>💻 IVAR-LAPTOP / MSI GS66 Stealth 11UH</div><ul><li>CPU: Intel Core i9-11900H @ 2.50 GHz (11. gen)</li><li>RAM: 64 GB (63,8 GB brukbar)</li><li>GPU: NVIDIA GeForce RTX 3080 Laptop GPU, 16 GB VRAM</li><li>OS: Windows 11, 64-bit</li></ul></div>
-  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#34d399"></span>💾 Lokale disker</div><ul><li><code>C:\</code> WIN OS – 442 GB SSD</li><li><code>E:\</code> MEDIA & DIVERSE – 1,42 TB</li><li><code>F:\</code> DaVinci – 931 GB (dedikert til DaVinci cache/prosjekter)</li><li><code>G:\</code> Google Drive – 442 GB</li></ul></div>
-  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#c084fc"></span>🌐 Nettverksdisker (via NAS)</div><ul><li><code>V:\</code> 10_VIDEO_RAW – 12,7 TB</li><li><code>P:\</code> 80_DR_PROSJEKTER – 1,80 TB</li><li><code>U:\</code> 30_EDIT_ASSETS – 5,44 TB</li><li><code>Y:\</code> 99_TRANSFER – 12,7 TB</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#f472b6"></span>🖥 IVAR-DESKTOP-KO – Kontor-PC</div><ul><li>Daglig arbeidsmaskin: DaVinci Resolve, Claude Code og alt annet</li><li>CPU: AMD Ryzen 5 5600G, 6 kjerner / 12 tråder</li><li>RAM: 64 GB</li><li>GPU: NVIDIA GeForce RTX 5060 Ti, 16 GB VRAM (MSI VENTUS 2X OC PLUS)</li><li>OS: Windows 11 Home, 64-bit</li><li>4 skjermutganger (3× DisplayPort + 1× HDMI). Ingen ledig PCIe-plass, så Blackmagic I/O-kort går ikke.</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#4f8ef7"></span>💻 IVAR-LAPTOP – MSI GS66 Stealth 11UH</div><ul><li>PC 2: render, nedlasting til NAS og kopiering. Jobber av seg selv, ikke interaktivt</li><li>CPU: Intel Core i9-11900H, 8 kjerner / 16 tråder (11. gen)</li><li>RAM: 64 GB</li><li>GPU: NVIDIA GeForce RTX 3080 Laptop GPU, 16 GB VRAM</li><li>OS: Windows 11 Pro, 64-bit</li><li>Står i boden på kjøleplate (IETS GT600), med HDMI til veggskjerm og kabel til nettverket</li></ul></div>
+  <div class="card"><div class="card-title-inner"><span class="dot" style="background:#34d399"></span>📱 iPad Air 6 (M2)</div><ul><li>DaVinci Resolve for iPad: Cloud-modus hjemme, Local-modus på reise. Se 2.4.</li><li>Apple Pencil Pro og Logitech MX-mus (kanal 2)</li></ul></div>
+</div>
+<div class="section-sub-header">💾 Lokale disker – Kontor-PC</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Disk</th><th>Navn / innhold</th><th>Type</th></tr></thead>
+<tbody>
+<tr><td><code>C:\</code></td><td>Windows</td><td>500 GB SSD</td></tr>
+<tr><td><code>D:\</code></td><td><code>3 TB-INT - LOKAL</code> – lokale AI-ting, Blaze, diverse, nedlastinger</td><td>3 TB HDD</td></tr>
+<tr><td><code>E:\</code></td><td><code>1 TB-INT - EDIT</code> – redigering</td><td>1 TB SSD</td></tr>
+<tr><td><code>F:\</code></td><td><code>2 TB-INT - DR_CACHE</code> – DaVinci-cache</td><td>2 TB NVMe</td></tr>
+<tr><td><code>G:\</code></td><td>OS-backup (AOMEI) og spill</td><td>500 GB SSD</td></tr>
+</tbody>
+</table></div>
+<div class="rules">
+  <div class="rule info"><div class="icon">ℹ</div><div>Bokstaven <code>D:\</code> er for lokale disker, og mappene har D-prefiks: <code>D1_AI_LOKAL</code>, <code>D2_BLAZE</code>, <code>D4_DIVERSE</code>.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>AOMEI tar backup av Windows-disken <code>C:\</code> til <code>G:\</code> hver søndag kveld. Det er gjenoppretting av PC-en, ikke en del av NAS-backupen.</div></div>
+</div>
+<div class="section-sub-header">💾 Lokale disker – Laptop</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Disk</th><th>Navn / innhold</th><th>Type</th></tr></thead>
+<tbody>
+<tr><td><code>C:\</code></td><td>Windows</td><td>442 GB (2 TB Samsung NVMe)</td></tr>
+<tr><td><code>E:\</code></td><td>Media og diverse</td><td>1,43 TB (samme Samsung NVMe)</td></tr>
+<tr><td><code>F:\</code></td><td>DaVinci – cache</td><td>931 GB Kingston NVMe</td></tr>
+<tr><td><code>S:\</code></td><td>Ekstern SSD for reise</td><td>SSD</td></tr>
+</tbody>
+</table></div>
+<div class="rules">
+  <div class="rule info"><div class="icon">ℹ</div><div><strong>På reise:</strong> kjør <code>REISE_MODUS.bat</code> fra SSD-en. Den lager juksedisker for <code>V:\</code> og <code>P:\</code>. Se 2.3.</div></div>
+</div>
+<div class="section-sub-header">🌐 Nettverksdisker (NAS)</div>
+<div class="rules">
+  <div class="rule info"><div class="icon">ℹ</div><div>Alle maskinene når NAS-en som <code>\\Ivar-nas\</code> via Tailscale, hjemme og borte. Full oversikt over stasjonene står i 1.5.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>Til edit brukes mest <span class="drive-badge">V:\</span> råmateriale, <span class="drive-badge">P:\</span> DaVinci-prosjekter, <span class="drive-badge">U:\</span> edit assets, <span class="drive-badge">W:\</span> arkiv og proxyer, <span class="drive-badge">O:\</span> eksport og <span class="drive-badge">Y:\</span> midlertidig innboks.</div></div>
+</div>
+<div class="section-sub-header">🎛️ Skjermer, kontroll og lyd – Kontor-PC</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Utstyr</th><th>Hva</th><th>Bruk</th></tr></thead>
+<tbody>
+<tr><td><strong>BenQ PD2700U</strong></td><td>27" 4K, DisplayPort</td><td>Skjerm</td></tr>
+<tr><td><strong>ASUS ROG Swift PG27AQ</strong></td><td>27" 4K, DisplayPort</td><td>Skjerm</td></tr>
+<tr><td><strong>BenQ PD2500Q</strong></td><td>25" 2K QHD</td><td>Veggskjerm ved siden av kontor-PC-en. Skjerm for laptopen og Google TV.</td></tr>
+<tr><td><strong>Corsair Xeneon Edge</strong></td><td>14,5" berøringsskjerm, HDMI</td><td>Timecode og scopes fra Resolve, widgets og musikk</td></tr>
+<tr><td><strong>Stream Deck+</strong></td><td>Kontrollflate</td><td>Profilen <code>DAVINCI_IVAR_EDIT</code>, side 2 = COLOR. Se 3.3</td></tr>
+<tr><td><strong>Ulanzi Dial</strong></td><td>Kontrollhjul (Bluetooth)</td><td>Profilen <code>Davinci Resolve_Dial</code> (EDIT), 7 taster</td></tr>
+<tr><td><strong>Focusrite Scarlett 2i2 (2nd Gen)</strong></td><td>Lydkort</td><td>Lyd fra kontor-PC-en</td></tr>
+<tr><td><strong>2× JBL 305P MkII</strong></td><td>Studiomonitorer</td><td>Koblet balansert til Scarlett</td></tr>
+</tbody>
+</table></div>
+<div class="rules">
+  <div class="rule info"><div class="icon">ℹ</div><div>Resolve-tastaturet bruker presetet <code>IVAR_SFX_HYBRID_V3</code>. Snarveiene kommer i 3.4.</div></div>
+  <div class="rule info"><div class="icon">ℹ</div><div>Logitech MX-mus: kanal 1 = kontor-PC, 2 = iPad, 3 = stue-PC.</div></div>
 </div>
 <div class="section-sub-header">⚙️ DaVinci Resolve – oppsett</div>
 <div class="rules">
-  <div class="rule ok"><div class="icon">✓</div><div>Cache og prosjektdatabase: <strong>F:\</strong> (DaVinci-disk) – holder C: fri</div></div>
-  <div class="rule ok"><div class="icon">✓</div><div>GPU-akselerasjon: NVIDIA GeForce RTX 3080 Laptop GPU (16 GB VRAM). Sjekk Preferences → Memory and GPU at RTX er valgt</div></div>
-  <div class="rule ok"><div class="icon">✓</div><div>Proxy-filer: generer DNxHR HQX eller ProRes 422 HQ fra råmaterial på V:\</div></div>
-  <div class="rule info"><div class="icon">ℹ</div><div>Nettverksdisker via Tailscale fungerer på reise – se 1.5 NAS for oppsett</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>Cache på <code>F:\</code> på begge maskinene (DaVinci-disken), så <code>C:\</code> holdes fri. DaVinci-prosjektene ligger på <code>P:\</code> på NAS-en. Se 2.1.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>GPU-akselerasjon: RTX 5060 Ti på kontor-PC-en, RTX 3080 Laptop på laptopen. Sjekk i Preferences → Memory and GPU at NVIDIA-kortet er valgt.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>Proxy-filer: generer DNxHR HQX eller ProRes 422 HQ fra råmateriale på <span class="drive-badge">V:\</span>. Se 2.6.</div></div>
+  <div class="rule info"><div class="icon">ℹ</div><div>Nettverksdiskene virker også på reise via Tailscale. Se 1.5.</div></div>
 </div>
+<div class="section-sub-header">⏰ Vekke laptopen</div>
+<div class="rules">
+  <div class="rule ok"><div class="icon">✓</div><div>Hold laptopen i hvilemodus, ikke slått av. Vekking fra helt avslått er upålitelig på MSI-laptoper.</div></div>
+  <div class="rule ok"><div class="icon">✓</div><div>Vekk den fra kontor-PC-en med <code>vekk-msi-gv66.bat</code> (i <code>B:\50.06_AI TOOLS\SKILLS\</code>).</div></div>
+  <div class="rule info"><div class="icon">ℹ</div><div>Første gang etter vekking: beveg Bluetooth-musen. Deretter virker den vanlige musen.</div></div>
+</div>
+<div class="section-sub-header">🌐 Andre maskiner i nettet</div>
+<div class="rules">
+  <div class="rule info"><div class="icon">ℹ</div><div><strong>IVAR-ASUS-STUE</strong> – mini-PC i stua. Kjører Hermes-agentene (Dave, Iris og de andre). Ikke en edit-maskin.</div></div>
+  <div class="rule info"><div class="icon">ℹ</div><div><strong>IVAR-SERVER (Acer)</strong> – kjører fortsatt Pipeline v7 (n8n, ffmpeg-api, watcher). Er avløst av KLIPP-agenten på NAS-en og skal slås av.</div></div>
+</div>
+
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">8.9</span><span>🧰 Tilbehør</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 <div class="callout orange"><span class="callout-icon">📦</span><div class="callout-text"><strong>Avventer.</strong> Denne seksjonen fylles ut etter flytting i august, når utstyret er pakket ut og kan gjennomgås fysisk. Foreløpig skal den ikke detaljeres.</div></div>
