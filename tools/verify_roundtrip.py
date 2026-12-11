@@ -16,7 +16,7 @@ from htmltree import Node, parse, find_chapter_items, acc_num  # noqa: E402
 
 BLOCK = {"div", "p", "ul", "ol", "li", "table", "thead", "tbody", "tr", "td", "th", "h1", "h2", "h3", "h4", "h5",
          "section", "figure", "figcaption", "pre", "blockquote", "svg", "button", "label", "input", "circle", "img",
-         "a_block"}
+         "a_block", "details", "summary"}
 
 
 def canon(n, out):

@@ -324,7 +324,8 @@ function callout(lines, ctx, md) {
   if (FRIENDLY[kind]) return blocks(spaced(FRIENDLY[kind](rest, body, ctx)), ctx, md);
   if (kind === 'cards') return cards(body, ctx, md);
   if (kind === 'note') {
-    return `<div class="nb-card">\n  <div class="nb-header">${inline(rest)}</div>\n  <div class="nb-body">\n${blocks(body, ctx, md)}\n  </div>\n</div>`;
+    // Foldable; open by default. The page script remembers the ones the reader folded.
+    return `<details class="nb-card" open>\n  <summary class="nb-header">${inline(rest)}</summary>\n  <div class="nb-body">\n${blocks(body, ctx, md)}\n  </div>\n</details>`;
   }
   if (kind === 'gallery') {
     const custom = /^<!-- style="([^"]*)" -->$/.exec(rest);

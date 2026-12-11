@@ -530,7 +530,23 @@
     padding: 10px 16px;
     background: var(--bg4);
     border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    user-select: none;
   }
+  .nb-header::-webkit-details-marker { display: none; }
+  .nb-header::after {
+    content: '▼';
+    font-size: 10px;
+    transition: transform 0.2s;
+  }
+  .nb-header:hover { color: var(--text2); }
+  .nb-card:not([open]) .nb-header { border-bottom: none; }
+  .nb-card:not([open]) .nb-header::after { transform: rotate(-90deg); }
   .nb-body {
     padding: 12px 16px;
     display: flex;
@@ -1476,12 +1492,12 @@ MagicScript → <em>Project setup</em> → <strong>Moderniser prosjekt</strong> 
   <div class="rule info"><div class="icon">📋</div><div>Kolonne-layouten heter <strong><code>IVAR</code></strong> (Edit- og Media-siden). Hvert skjermoppsett (2-skjerm og 4-skjerm) husker sin egen kolonne-layout, så ny layout må lagres over <strong>begge</strong> layout-presetene.</div></div>
   <div class="rule info"><div class="icon">💾</div><div>Backup ligger i <code>89_SYSTEM\DAVINCI_UI_BACKUP\</code>. Lukk alltid DaVinci med <em>File → Quit</em>.</div></div>
 </div>
-<div class="nb-card">
-  <div class="nb-header">📌 NB! Greit å vite</div>
+<details class="nb-card" open>
+  <summary class="nb-header">📌 NB! Greit å vite</summary>
   <div class="nb-body">
 <div class="callout blue"><span class="callout-icon">🗂️</span><div class="callout-text"><strong>Post Haste brukes ikke lenger.</strong> Navn som skriptet lager, får ikke æ, ø eller å, fordi DaVincis API ødelegger dem. Nye skript vises først etter <strong>Reload</strong> i MagicScript. Får en tidslinje bare 1 video- og 1 lydspor, ble malen ikke importert: slett den og kjør skriptet på nytt.</div></div>
   </div>
-</div>
+</details>
 
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">2.2</span><span>🖥️ Workflow – Hjemme (stasjonær)</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
@@ -1630,8 +1646,8 @@ MagicScript → <em>Project setup</em> → <strong>Moderniser prosjekt</strong> 
 </div>
 </div></div>
 </div>
-<div class="nb-card">
-  <div class="nb-header">📌 NB! Greit å vite</div>
+<details class="nb-card" open>
+  <summary class="nb-header">📌 NB! Greit å vite</summary>
   <div class="nb-body">
 <div class="callout blue"><span class="callout-icon">💡</span><div class="callout-text">Gjør dette én gang per maskin, eller hvis noe føles "off".</div></div>
 <div class="callout orange"><span class="callout-icon">⚠️</span><div class="callout-text"><strong>Anti-kaos regel:</strong> Ikke importer løse filer. Dra <strong>hele mappen</strong> fra Utforsker inn i Master Bin som <strong>"Folders as Bins"</strong>. Da opprettes Bins automatisk og filbanene blir robuste.</div></div>
@@ -1640,7 +1656,7 @@ MagicScript → <em>Project setup</em> → <strong>Moderniser prosjekt</strong> 
 <div class="callout orange"><span class="callout-icon">⚠️</span><div class="callout-text"><strong>Tommelregel:</strong> Under klipping — høyreklikk tunge klipp og sett <code>Fusion Output → On</code>. Når alt er ferdig klippet og gradet — marker alle klipp, høyreklikk og sett <code>Color Output → On</code>. Color Output erstatter Fusion-cachen automatisk (du mister ingenting, den "oppgraderer" fra Fusion til alt).</div></div>
 <div class="callout blue"><span class="callout-icon">💡</span><div class="callout-text"><strong>Grunnprinsippet:</strong> Du trenger ikke cache mens du klipper. Vanlige klipp uten effekter bør spille fint med Proxy Resolution på Half. Cache kun det som hakker.</div></div>
   </div>
-</div>
+</details>
 
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">2.3</span><span>💻 Workflow – Reise (laptop)</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
@@ -1685,14 +1701,14 @@ subst P: "S:\80_DAVINCI_PROSJEKTER"
 pause</div>
 </div></div>
 </div>
-<div class="nb-card">
-  <div class="nb-header">📌 NB! Greit å vite</div>
+<details class="nb-card" open>
+  <summary class="nb-header">📌 NB! Greit å vite</summary>
   <div class="nb-body">
 <div class="callout blue"><span class="callout-icon">🧠</span><div class="callout-text"><strong>Slik fungerer systemet:</strong> I stedet for å fortelle DaVinci at "P er flyttet til S", så lurer vi Windows til å tro at SSD-en <em>ER</em> både P: og V:. DaVinci merker ingen forskjell – alle filbaner er 100% like. Ingen rød "Media Offline".</div></div>
 <div class="callout blue"><span class="callout-icon">💡</span><div class="callout-text">Vi bruker ikke Path Mapping i DaVinci. Vi bruker et Windows-script (<code>REISE_MODUS.bat</code>) som ligger på SSD-en og tvinger Windows til å vise SSD-innholdet som V: og P:.</div></div>
 <div class="callout green"><span class="callout-icon">🌐</span><div class="callout-text"><strong>Tailscale:</strong> Glemt noe? Koble til NAS via Tailscale → hent filen → legg lokalt på SSD.</div></div>
   </div>
-</div>
+</details>
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">2.4</span><span>📱 Workflow – iPad</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 
@@ -1741,8 +1757,8 @@ pause</div>
 </div>
 </div></div>
 </div>
-<div class="nb-card">
-  <div class="nb-header">📌 NB! Greit å vite</div>
+<details class="nb-card" open>
+  <summary class="nb-header">📌 NB! Greit å vite</summary>
   <div class="nb-body">
 <div class="callout orange"><span class="callout-icon">⚠️</span><div class="callout-text"><strong>OBS:</strong> iPad-versjonen kan være ustabil mot Cloud-database og NAS-linker. Test alltid på eksternt WiFi!</div></div>
 <div class="callout blue"><span class="callout-icon">💡</span><div class="callout-text">Takket være Path Mapping i malen fungerer iPaden sømløst mot Cloud-databasen når du har WiFi.</div></div>
@@ -1750,7 +1766,7 @@ pause</div>
 <div class="callout orange"><span class="callout-icon">⚠️</span><div class="callout-text">Power Bins-mappen (E:) fungerer <strong>ikke</strong> automatisk på iPad slik som på PC. Bruk USB-hub for å ha SSD ASSETS tilkoblet samtidig, eller kopier filene over til SSD EDIT på forhånd.</div></div>
 <div class="callout blue"><span class="callout-icon">💡</span><div class="callout-text">Hvis Cloud-sync feiler på iPad, bruk den manuelle metoden: Eksporter <code>.drp</code> på PC → overfør til iPad → importer der.</div></div>
   </div>
-</div>
+</details>
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">2.5</span><span>📤 Eksport-workflow</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 <div class="section-sub-header">Tre alternativer</div>
@@ -1963,12 +1979,12 @@ pause</div>
 <tr><td><strong>🔼 DNxHR HQX</strong></td><td>Kun hvis du grader på proxies</td><td>Størst</td><td>10-bit</td></tr>
 </tbody>
 </table></div>
-<div class="nb-card">
-  <div class="nb-header">📌 NB! Greit å vite</div>
+<details class="nb-card" open>
+  <summary class="nb-header">📌 NB! Greit å vite</summary>
   <div class="nb-body">
 <div class="callout blue"><span class="callout-icon">💡</span><div class="callout-text">Til vanlig klipping holder det med <strong>LB</strong> eller <strong>SQ</strong>. HQ/HQX er kun nødvendig hvis du skal fargekorrigere mens du ser på proxy-filene.</div></div>
   </div>
-</div>
+</details>
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">2.6b</span><span>💾 Innlasting av SD-kort (KLIPP-agent)</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 <p>Alt råmateriale lastes inn via <strong>Assist-appen → BIBEL → RÅMATERIALE</strong>. KLIPP-agenten på NAS-en kopierer, kontrollerer hver fil med sjekksum og fører registeret. Notion og pipeline v7 brukes ikke lenger.</p>
@@ -2048,12 +2064,12 @@ pause</div>
   <div class="step"><div class="step-num">03</div><div class="step-content"><strong>Videosiden:</strong> Nå · Neste · Stuck, sjekklisten IDÉ · STORY · COLLECT · OFFLINE · ONLINE · PUBLISH og tavla (story, referanser, style, skuddliste, lapper, B-roll).</div></div>
   <div class="step"><div class="step-num">04</div><div class="step-content"><strong>Åpne i DaVinci</strong> åpner prosjektet og tidslinjen med videoens navn (kontor-PC).</div></div>
 </div>
-<div class="nb-card">
-  <div class="nb-header">📌 NB! Greit å vite</div>
+<details class="nb-card" open>
+  <summary class="nb-header">📌 NB! Greit å vite</summary>
   <div class="nb-body">
 <div class="callout blue"><span class="callout-icon">🧭</span><div class="callout-text"><strong>Navnestil Tema_Vri:</strong> to korte ord med understrek, uten æøå (<code>Morketid_Fengsel</code>). Navnet er det samme i Assist, i DaVinci og på P:.<br><br><strong>Opus eller Sonnet:</strong> Opus for planlegging, manus og rough cut. Sonnet for korte spørsmål og utfylling.</div></div>
   </div>
-</div>
+</details>
 
 </div></div>
       <div class="acc-item" id="acc-2-9"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">2.9</span><span>🎯 AI Director's Viewfinder</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
@@ -2260,12 +2276,12 @@ Markører på tidslinja i grovklipp. Kalle og CREATE leser dem på fargen, så b
   <div class="rule ok"><div class="icon">✓</div><div><strong>Fairlight:</strong> Gjør finpussen inne på Fairlight-siden – mye mer oversiktlig enn Edit-siden.</div></div>
   <div class="rule ok"><div class="icon">✓</div><div><strong>Lagre preset:</strong> Når du har funnet en innstilling du liker, trykk "Presets" og lagre som <strong>"Ivar Podcast Voice"</strong>. Da slipper du å skru hver gang!</div></div>
 </div>
-<div class="nb-card">
-  <div class="nb-header">📌 NB! Greit å vite</div>
+<details class="nb-card" open>
+  <summary class="nb-header">📌 NB! Greit å vite</summary>
   <div class="nb-body">
 <div class="callout blue"><span class="callout-icon">🎙️</span><div class="callout-text">Bruk denne rekkefølgen for opptak med tale. Lagre som preset <strong>"Ivar Podcast Voice"</strong> i DaVinci.</div></div>
   </div>
-</div>
+</details>
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">3.3</span><span>🎛️ Stream Deck & Stream Deck+</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 <div class="callout blue"><span class="callout-icon">🎛️</span><div class="callout-text">Stream Deck er kontrollflaten for klipping, programmer, lyd, arbeidsflyt og hurtigkommandoer. Egne oppsett for hjem og jobb. Målet: faste kjerneknapper på samme sted så muskelminnet fungerer på tvers av programmer.</div></div>
@@ -2652,12 +2668,12 @@ Markører på tidslinja i grovklipp. Kalle og CREATE leser dem på fargen, så b
 </div>
 <div class="section-sub-header">Kreativ look</div>
 <p style="font-size:13px;color:var(--text2);line-height:1.7">Etter at bildet er teknisk korrekt kan du begynne å gi det en spesifikk "look" eller stil. Varm, kald, filmatisk eller dokumentarisk – dette er den morsomme delen der du setter ditt eget preg.</p>
-<div class="nb-card">
-  <div class="nb-header">📌 NB! Greit å vite</div>
+<details class="nb-card" open>
+  <summary class="nb-header">📌 NB! Greit å vite</summary>
   <div class="nb-body">
 <div class="callout blue"><span class="callout-icon">💡</span><div class="callout-text">Når du filmer med log-profiler som <strong>S-Log3</strong> (FX30) eller <strong>D-Log M</strong> (Pocket 3), fanger kameraet et flatt bilde med lav kontrast og metning. Din jobb som color grader er å ta dette flate bildet og gjøre det til et vakkert, ferdig resultat.</div></div>
   </div>
-</div>
+</details>
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">5.2</span><span>🌳 Node tree konsepter</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 <div class="cards">
@@ -2666,25 +2682,25 @@ Markører på tidslinja i grovklipp. Kalle og CREATE leser dem på fargen, så b
   <div class="card"><div class="card-title-inner"><span class="dot" style="background:#fb923c"></span>Generisk node-oppsett</div><ul><li><strong>Node 1:</strong> Balansering / pre-conversion</li><li><strong>Node 2:</strong> Konvertering (CST eller LUT)</li><li><strong>Node 3:</strong> Primære fargejusteringer</li><li><strong>Node 4:</strong> Sekundære justeringer</li><li><strong>Siste:</strong> Kreativ look / grain</li></ul></div>
 </div>
 <div style="margin-top:16px;border-radius:8px;overflow:hidden;border:1px solid var(--border)"><img src="images/node-three-v1.png" alt="Node Three konsepter" style="width:100%;display:block"></div>
-<div class="nb-card">
-  <div class="nb-header">📌 NB! Greit å vite</div>
+<details class="nb-card" open>
+  <summary class="nb-header">📌 NB! Greit å vite</summary>
   <div class="nb-body">
 <div class="callout blue"><span class="callout-icon">🌳</span><div class="callout-text">Tenk på <strong>noder</strong> i DaVinci Resolve som individuelle "lag" eller "trinn" i bildebehandlingen. Hver node utfører én eller flere spesifikke justeringer.</div></div>
 <div class="callout orange"><span class="callout-icon">⚠️</span><div class="callout-text"><strong>Pass deg for Adjustment Layers.</strong> Grupper heller klippene. Lag en PowerGrade og gå igjennom hvert klipp individuelt.</div></div>
   </div>
-</div>
+</details>
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">5.3</span><span>📊 Scopes – Waveform & Vectorscope</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 <div class="cards">
   <div class="card"><div class="card-title-inner"><span class="dot" style="background:#4f8ef7"></span>📊 Waveform</div><ul><li>Viser <strong>lysstyrke</strong> i bildet</li><li>Skyggene skal ligge litt over 0 IRE – ikke klippe</li><li>Høylys skal ikke treffe toppen (1023/109 IRE)</li><li>Hoveddelen av bildet bør ligge pent i midten</li></ul></div>
   <div class="card"><div class="card-title-inner"><span class="dot" style="background:#c084fc"></span>🎯 Vectorscope</div><ul><li>Viser <strong>farger og hvitbalanse</strong></li><li>Nøytral hvitbalanse = fargesignalet ligger midt i sirkelen</li><li>Bruk ved hvitbalansejustering for å verifisere nøytralitet</li></ul></div>
 </div>
-<div class="nb-card">
-  <div class="nb-header">📌 NB! Greit å vite</div>
+<details class="nb-card" open>
+  <summary class="nb-header">📌 NB! Greit å vite</summary>
   <div class="nb-body">
 <div class="callout green"><span class="callout-icon">💡</span><div class="callout-text">Åpne scopes via <strong>Workspace → Scopes</strong>. Velg Waveform og Vectorscope. Trykk de tre prikkene ved scope-vinduet for å bytte mellom Parade, Waveform, Vectorscope osv.</div></div>
   </div>
-</div>
+</details>
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">5.4</span><span>⚖️ Balansering av footage (pre-conversion)</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 <div class="table-wrap"><table>
@@ -2698,13 +2714,13 @@ Markører på tidslinja i grovklipp. Kalle og CREATE leser dem på fargen, så b
 <tr><td><strong>Temp / Tint</strong></td><td>Hvitbalanse</td><td>Temp høyre = varmere, venstre = kaldere</td></tr>
 </tbody>
 </table></div>
-<div class="nb-card">
-  <div class="nb-header">📌 NB! Greit å vite</div>
+<details class="nb-card" open>
+  <summary class="nb-header">📌 NB! Greit å vite</summary>
   <div class="nb-body">
 <div class="callout blue"><span class="callout-icon">💡</span><div class="callout-text">Målet med pre-conversion-justeringer er å få det flate log-bildet til å se <strong>så nøytralt og balansert ut som mulig</strong> før konvertering. Gi LUT-en eller CST-en det best mulige utgangspunktet.</div></div>
 <div class="callout orange"><span class="callout-icon">⚠️</span><div class="callout-text">Målet er <strong>ikke</strong> å få den ferdige looken her – bare at log-dataen ser balansert og ren ut slik at konverteringen i neste node har et perfekt utgangspunkt.</div></div>
   </div>
-</div>
+</details>
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">5.5</span><span>🎞️ Workflow A – Rec.709 / Phantom LUTs</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 <div class="steps">
@@ -2721,13 +2737,13 @@ Markører på tidslinja i grovklipp. Kalle og CREATE leser dem på fargen, så b
 <div class="step-content"><strong>Kreative justeringer (i Rec.709)</strong><br><span style="color:var(--text3)">Primære farger, metning, sekundære justeringer, qualifiers, power windows, vignettering, kreativ LUT eller filmkorn.</span></div>
 </div>
 </div>
-<div class="nb-card">
-  <div class="nb-header">📌 NB! Greit å vite</div>
+<details class="nb-card" open>
+  <summary class="nb-header">📌 NB! Greit å vite</summary>
   <div class="nb-body">
 <div class="callout green"><span class="callout-icon">🎬</span><div class="callout-text">Phantom LUTs er designet for å brukes <strong>direkte på log-footage</strong> (S-Log3, D-Log M). De forventer original log-data som input – ikke noe som har vært gjennom DWG og tilbake. Bruk <strong>ARRI Neutral</strong> for et rent og nøytralt utgangspunkt.</div></div>
 <div class="callout orange"><span class="callout-icon">⚠️</span><div class="callout-text"><strong>Ikke bruk CST når du bruker Phantom LUTs.</strong> Phantom LUT gjør allerede konverteringsjobben. Bruk enten CST <em>eller</em> LUT – aldri begge for samme konvertering.</div></div>
   </div>
-</div>
+</details>
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">5.6</span><span>🌈 Workflow B – DaVinci Wide Gamut (DWG)</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 <div class="steps">
@@ -2748,13 +2764,13 @@ Markører på tidslinja i grovklipp. Kalle og CREATE leser dem på fargen, så b
 <div class="step-content"><strong>CST ut (DWG → Rec.709)</strong><br><span style="color:var(--text3)">Siste node. Konverterer ferdig bilde til Rec.709 Gamma 2.4 for levering og visning.</span></div>
 </div>
 </div>
-<div class="nb-card">
-  <div class="nb-header">📌 NB! Greit å vite</div>
+<details class="nb-card" open>
+  <summary class="nb-header">📌 NB! Greit å vite</summary>
   <div class="nb-body">
 <div class="callout blue"><span class="callout-icon">💡</span><div class="callout-text">DWG er et ekstremt stort og nøytralt fargerom som bevarer maksimal informasjon fra log-filene. Ideelt for dypere grading og for PowerGrades som er designet for dette arbeidsrommet.</div></div>
 <div class="callout green"><span class="callout-icon">🎬</span><div class="callout-text"><strong>PRIMARY NODES alltid FØR conversion.</strong> Legg på primary-justeringer før CST eller conversion LUT – dette gjelder alle kameraene.</div></div>
   </div>
-</div>
+</details>
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">5.7</span><span>📷 Kamera-spesifikk grading</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 
@@ -2807,8 +2823,8 @@ Markører på tidslinja i grovklipp. Kalle og CREATE leser dem på fargen, så b
 </div>
 </div></div>
 </div>
-<div class="nb-card">
-  <div class="nb-header">📌 NB! Greit å vite</div>
+<details class="nb-card" open>
+  <summary class="nb-header">📌 NB! Greit å vite</summary>
   <div class="nb-body">
 <div class="callout blue"><span class="callout-icon">💡</span><div class="callout-text">FX30 med S-Log3 gir 10-bit footage med eksepsjonell fleksibilitet i grading. Du har mye rom til å justere uten banding eller støy. <strong>CST er ofte å foretrekke fremfor LUT</strong> for S-Log3 – gir mest nøyaktig og tapsfri konvertering.</div></div>
 <div class="callout blue"><span class="callout-icon">💡</span><div class="callout-text">D-Log M er 10-bit og gir god dynamisk rekkevidde. <strong>Phantom LUTs</strong> er skreddersydd for D-Log M og anbefales som konverterings-LUT. Bruk <strong>ARRI Neutral</strong> for et rent utgangspunkt.</div></div>
@@ -2816,7 +2832,7 @@ Markører på tidslinja i grovklipp. Kalle og CREATE leser dem på fargen, så b
 <div class="callout orange"><span class="callout-icon">⚠️</span><div class="callout-text"><strong>8-bit begrensninger:</strong> Begrenset dynamisk rekkevidde og fargedybde. Ikke push graderingen for hardt – store justeringer gir banding og støy i skyggene. Konverter alltid til Rec.709 FØRST.</div></div>
 <div class="callout blue"><span class="callout-icon">💡</span><div class="callout-text"><strong>Film stock LUTs på C100:</strong> Footage MÅ være i Rec.709 FØR du legger på film stock LUT. LUT-en forventer Rec.709 som input – ikke C-Log.</div></div>
   </div>
-</div>
+</details>
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">5.8</span><span>🎨 LUTs – oversikt og bruk</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 <div class="section-sub-header">Conversion LUTs</div>
@@ -2835,12 +2851,12 @@ Markører på tidslinja i grovklipp. Kalle og CREATE leser dem på fargen, så b
   <div class="card"><div class="card-title-inner"><span class="dot" style="background:#4f8ef7"></span>Creative Packs</div><ul><li>35 ART LUTs</li><li>FILM CRUX LUTs</li><li>Four Editors LUTs</li><li>MotionVFX LUTs</li><li>Tropic Colour LUTs</li><li>CINECOLOR – Wes Anderson LUT</li></ul></div>
   <div class="card"><div class="card-title-inner"><span class="dot" style="background:#34d399"></span>Cinema</div><ul><li>M31 – Cinema LUTs</li><li>Film Emulation pack</li><li>Editor Keys – DJI Action LUTs</li></ul></div>
 </div>
-<div class="nb-card">
-  <div class="nb-header">📌 NB! Greit å vite</div>
+<details class="nb-card" open>
+  <summary class="nb-header">📌 NB! Greit å vite</summary>
   <div class="nb-body">
 <div class="callout orange"><span class="callout-icon">⚠️</span><div class="callout-text"><strong>Alle Phantom LUTs er Conversion LUTs</strong> – ikke kreative LUTs. Footage MÅ være i Rec.709 FØR du legger på creative/film stock LUTs.</div></div>
   </div>
-</div>
+</details>
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">5.9</span><span>🛠️ DCTLs</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 <div class="cards">
@@ -2855,13 +2871,13 @@ Markører på tidslinja i grovklipp. Kalle og CREATE leser dem på fargen, så b
 <a href="https://www.youtube.com/watch?v=ZmdAYLxxgeA" target="_blank" rel="noopener noreferrer" class="yt-card"><div class="yt-thumb"><img src="https://img.youtube.com/vi/ZmdAYLxxgeA/mqdefault.jpg"><span class="yt-badge">▶ VIDEO</span><span class="yt-ext">↗ YouTube</span></div><div class="yt-info"><div class="yt-title">LOOK / LAB / PRINT DCTL Tutorial</div><div class="yt-meta">Mononodes</div></div></a>
 <a href="https://www.youtube.com/watch?v=4rxcOOACZS8" target="_blank" rel="noopener noreferrer" class="yt-card"><div class="yt-thumb"><img src="https://img.youtube.com/vi/4rxcOOACZS8/mqdefault.jpg"><span class="yt-badge">▶ VIDEO</span><span class="yt-ext">↗ YouTube</span></div><div class="yt-info"><div class="yt-title">Mononodes Film Emulation</div><div class="yt-meta">Mononodes</div></div></a>
 </div>
-<div class="nb-card">
-  <div class="nb-header">📌 NB! Greit å vite</div>
+<details class="nb-card" open>
+  <summary class="nb-header">📌 NB! Greit å vite</summary>
   <div class="nb-body">
 <div class="callout blue"><span class="callout-icon">💡</span><div class="callout-text">DCTLs (DaVinci Color Transform Language) er svært kraftige og nøyaktige verktøy. Plasser dem <strong>etter</strong> dine globale primærjusteringer (kontrast, pivot, gamma) slik at de kan raffinere farge og tonalitet uten å kjempe mot tidligere korreksjon.</div></div>
 <div class="callout green"><span class="callout-icon">🔗</span><div class="callout-text"><strong>Ressurser:</strong> <a href="https://github.com/thatcherfreeman/utility-dctls" target="_blank" rel="noopener noreferrer" style="color:var(--accent2)">Thatcher Freeman Utility DCTLs (GitHub)</a> · <a href="https://mononodes.com/color-management-in-davinci-resolve/" target="_blank" rel="noopener noreferrer" style="color:var(--accent2)">Mononodes Color Management Guide</a></div></div>
   </div>
-</div>
+</details>
 </div></div>
       <div class="acc-item"><button class="acc-trigger" onclick="toggleAcc(this)"><div class="acc-left"><span class="acc-num">5.10</span><span>🎬 PowerGrades & Film Emulation</span></div><span class="acc-chevron">▼</span></button><div class="acc-content">
 <div class="section-sub-header">Mine PowerGrades</div>
@@ -2883,13 +2899,13 @@ Markører på tidslinja i grovklipp. Kalle og CREATE leser dem på fargen, så b
 <ul><li>Film emulering – veldig realistisk</li><li>Støtter S-Log3, D-Log M og C-Log</li><li>Brukes på Node-nivå i Color-siden</li><li>Høy CPU/GPU-last – render med vilje</li></ul>
 <div class="section-sub-header">FilmConvert</div>
 <ul><li>Film stock emulering med grain og farger</li><li>Støtter kamera-profiler for FX30 og Pocket 3</li><li>Kan brukes som OFX plugin i DaVinci</li></ul>
-<div class="nb-card">
-  <div class="nb-header">📌 NB! Greit å vite</div>
+<details class="nb-card" open>
+  <summary class="nb-header">📌 NB! Greit å vite</summary>
   <div class="nb-body">
 <div class="callout orange"><span class="callout-icon">⚠️</span><div class="callout-text"><strong>HUSK:</strong> Om du mangler LUTs i en PowerGrade, finn dem under MINE LUTs og POWERGRADE-mappen. Legg alltid på riktig sted.</div></div>
 <div class="callout blue"><span class="callout-icon">💡</span><div class="callout-text"><strong>Film Look Creator</strong> (innebygd i DaVinci) er fantastisk for raske, generiske film looks – halation, bloom, grain, vignettering. Men for autentisk emulering av spesifikke filmstocks trenger du en dedikert PowerGrade eller plugin.</div></div>
   </div>
-</div>
+</details>
 </div></div>
     </div>
   </div>
@@ -3324,7 +3340,7 @@ Global Requirements:
 </div></div>
 <div class="sub-acc-item"><button class="sub-acc-trigger" onclick="toggleSubAcc(this)"><span>🎭 6.1.5 AI-video – hva til hva</span><span class="acc-chevron">▼</span></button><div class="sub-acc-content">
 <div class="callout blue"><span class="callout-icon">🎭</span><div class="callout-text">Mine egne oppskrifter, bygd på 21 tester i nov.–des. 2026 (Eivind som Jesse James, meg i musikkvideo). Det beste er gratis og kjører lokalt på laptopen. <strong>Kalle kan gjøre alt dette</strong> – si bare hva du vil ha.</div></div>
-📄 <a href="https://regularivar.github.io/NesheiMedia-guide/images/ai-video/KATALOG-ai-video.pdf" target="_blank" rel="noopener noreferrer">Katalog over alle testene (PDF)</a> – bilde, verktøy, pris, prompt og karakter for hver test.
+📄 <a href="https://regularivar.github.io/NesheiMedia-guide/images/ai-video/KALLES-TOOLBOX.pdf" target="_blank" rel="noopener noreferrer">Katalog over alle testene (PDF)</a> – bilde, verktøy, pris, prompt og karakter for hver test.
 <div class="section-sub-header">Hva bruker jeg til hva</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Jeg skal lage …</th><th>Bruk</th><th>Pris · tid</th></tr></thead>
@@ -4498,6 +4514,35 @@ Jeg legger en video i riktig TikTok-samling. Resten tar systemet.
       });
     });
   }
+
+  // ── NB! cards: open by default, remember the ones the reader folded ──
+  const NB_FOLDED = 'bibel-nb-lukket';
+  function nbKey(card) {
+    const item = card.closest('.acc-item');
+    const num = item && item.querySelector('.acc-num');
+    const cards = item ? Array.from(item.querySelectorAll('details.nb-card')) : [];
+    return num ? num.textContent.trim() + '#' + cards.indexOf(card) : null;
+  }
+  function nbFolded() {
+    try { return new Set(JSON.parse(localStorage.getItem(NB_FOLDED)) || []); } catch (e) { return new Set(); }
+  }
+  function initNbCards() {
+    const folded = nbFolded();
+    document.querySelectorAll('details.nb-card').forEach(card => {
+      if (folded.has(nbKey(card))) card.open = false;
+    });
+  }
+  // toggle does not bubble, so listen in the capture phase.
+  document.addEventListener('toggle', (event) => {
+    const card = event.target;
+    if (!card.matches || !card.matches('details.nb-card')) return;
+    const key = nbKey(card);
+    if (!key) return;
+    const folded = nbFolded();
+    if (card.open) folded.delete(key); else folded.add(key);
+    try { localStorage.setItem(NB_FOLDED, JSON.stringify([...folded])); } catch (e) { /* storage blocked */ }
+  }, true);
+  initNbCards();
 
   document.addEventListener('DOMContentLoaded', initImageLightbox);
   document.addEventListener('keydown', (event) => {

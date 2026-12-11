@@ -233,7 +233,7 @@ def block(n, ctx):
         if r is not None:
             return [r]
 
-    if n.attrs == [("class", "nb-card")]:
+    if n.attrs in ([("class", "nb-card")], [("class", "nb-card"), ("open", None)]):
         el = n.elems()
         if len(el) == 2 and el[0].attrs == [("class", "nb-header")] and el[1].attrs == [("class", "nb-body")] \
                 and not has_block(el[0]):
